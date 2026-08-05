@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Factura electrónica Paraguay — SIFEN</title>
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <!-- Arranca bloqueado: la capa de acceso ya está puesta cuando se pinta la
+       página, y sin esto se ve una barra de desplazamiento que no desplaza nada. -->
+  <body class="bloqueado">
+    <!-- Tapa todo hasta que se acierte la contraseña. El contenido de abajo no
+         sirve de nada sin token: la API lo rechaza igual. -->
+    <div id="acceso" class="acceso" role="dialog" aria-modal="true" aria-labelledby="acceso-titulo">
+      <form class="acceso-caja" id="acceso-form">
+        <h2 id="acceso-titulo">Factura electrónica · Paraguay</h2>
+        <p id="acceso-texto" class="acceso-texto">Comprobando…</p>
+
+        <label id="acceso-campo-actual" class="oculto">
+          Contraseña
+          <input type="password" id="acceso-contrasena" autocomplete="current-password" />
+        </label>
+
+        <label id="acceso-campo-repetir" class="oculto">
+          Repetir la contraseña
+          <input type="password" id="acceso-repetir" autocomplete="new-password" />
+        </label>
+
+        <p id="acceso-error" class="acceso-error oculto" role="alert"></p>
+
+        <button type="submit" id="acceso-boton" disabled>Entrar</button>
+
+        <p class="acceso-nota">
+          La contraseña se guarda como hash con sal (scrypt), nunca en claro. No
+          se puede recuperar: si la perdés, hay que borrar
+          <code>acceso.json</code> de la carpeta de datos, y eso no toca las
+          facturas.
+        </p>
+      </form>
+    </div>
+
+    <header class="cabecera">
+      <h1>Factura electrónica · Paraguay</h1>
+      <p class="subtitulo">
+        Generación, firma y validación de un Documento Electrónico según el
+        Manual Técnico SIFEN v150.
+      </p>
+      <p class="aviso">
+        Datos inventados. Certificado de prueba autofirmado. Receptor simulado.
+        Sin validez fiscal.
+      </p>
+    </header>
+
+    <main class="columnas">
+      <section class="panel" aria-labelledby="titulo-formulario">
+        <h2 id="titulo-formulario">Datos de la factura</h2>
+
+        <form id="formulario">
+          <fieldset>
+            <legend>Timbrado</legend>
+            <div class="rejilla">
+              <label>Nº de timbrado<input name="timbrado" value="12345678" /></label>
+              <!-- El valor lo pone demo.js con la fecha de hoy. El de acá es
+                   sólo por si el script no llega a correr. -->
+              <label>Fecha y hora de emisión<input name="fechaEmision" id="fechaEmision" value="2025-03-14T10:30:00" /></label>
+              <label>Establecimiento<input name="establecimiento" value="001" /></label>
+              <label>Punto de expedición<input name="puntoExpedicion" value="001" /></label>
+              <label>Nº de documento<input name="numeroDocumento" id="numeroDocumento" value="0000001" /></label>
+              <label class="ancho-total casilla">
+                <input type="checkbox" id="numeracionAutomatica" checked />
+                Numeración automática — la reserva la base de datos, para que dos
+                emisiones seguidas no repitan número
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Emisor</legend>
+            <div class="rejilla">
+              <label>RUC<input name="rucEmisor" value="80000001" /></label>
+              <label>DV<input name="dvEmisor" value="0" inputmode="numeric" /></label>
+              <label class="ancho-total">Razón social<input name="nombreEmisor" value="Empresa de Ejemplo S.A." /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Receptor</legend>
+            <div class="rejilla">
+              <label>RUC<input name="rucReceptor" value="80000002" /></label>
+              <label>DV<input name="dvReceptor" value="1" inputmode="numeric" /></label>
+              <label class="ancho-total">Razón social<input name="nombreReceptor" value="Cliente de Ejemplo S.R.L." /></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Ítems</legend>
+            <div id="items"></div>
+            <button type="button" id="agregar-item" class="secundario">Agregar ítem</button>
+          </fieldset>
+
+          <button type="submit" id="emitir">Emitir factura</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="titulo-resultado">
+        <h2 id="titulo-resultado">Resultado</h2>
+
+        <ol class="pasos" id="pasos">
+          <li data-paso="generado"><span class="marca"></span>Generado<small></small></li>
+          <li data-paso="firmado"><span class="marca"></span>Firmado<small></small></li>
+          <li data-paso="validado"><span class="marca"></span>Validado contra el XSD<small></small></li>
+          <li data-paso="enviado"><span class="marca"></span>Enviado al receptor<small></small></li>
+        </ol>
+
+        <div id="resumen" class="resumen oculto">
+          <div id="cdc-tramos" class="cdc-tramos" aria-label="Composición del CDC"></div>
+          <p class="pie-cdc">
+            Pasá el mouse por cada tramo para ver qué campo es.
+            Composición según el Manual Técnico §10.1.
+          </p>
+          <dl>
+            <dt>CDC</dt>
+            <dd id="cdc" class="mono"></dd>
+            <dt>Total de la operación</dt>
+            <dd id="total"></dd>
+            <dt>Total IVA</dt>
+            <dd id="total-iva"></dd>
+            <dt>Protocolo de autorización</dt>
+            <dd id="protocolo" class="mono"></dd>
+          </dl>
+        </div>
+
+        <div class="pestanas" role="tablist" aria-label="Salidas del documento">
+          <button type="button" role="tab" id="tab-xml" aria-controls="panel-xml" aria-selected="true" data-panel="panel-xml" class="activa">XML</button>
+          <button type="button" role="tab" id="tab-kude" aria-controls="panel-kude" aria-selected="false" data-panel="panel-kude">KuDE</button>
+          <button type="button" role="tab" id="tab-respuesta" aria-controls="panel-respuesta" aria-selected="false" data-panel="panel-respuesta">Respuesta</button>
+          <button type="button" role="tab" id="tab-reglas" aria-controls="panel-reglas" aria-selected="false" data-panel="panel-reglas">Reglas</button>
+          <button type="button" role="tab" id="tab-inspector" aria-controls="panel-inspector" aria-selected="false" data-panel="panel-inspector">Inspector</button>
+          <button type="button" role="tab" id="tab-facturas" aria-controls="panel-facturas" aria-selected="false" data-panel="panel-facturas">Facturas</button>
+        </div>
+
+        <div id="panel-xml" class="contenido-pestana" role="tabpanel" aria-labelledby="tab-xml">
+          <pre class="xml"><code id="xml">Emití una factura para ver el XML firmado.</code></pre>
+        </div>
+
+        <div id="panel-kude" class="contenido-pestana oculto" role="tabpanel" aria-labelledby="tab-kude">
+          <p id="kude-vacio">El KuDE en PDF aparece acá después de emitir.</p>
+          <a id="descargar-kude" class="secundario oculto" download="kude.pdf">Descargar KuDE en PDF</a>
+          <iframe id="kude" title="KuDE en PDF" class="oculto"></iframe>
+        </div>
+
+        <div id="panel-respuesta" class="contenido-pestana oculto" role="tabpanel" aria-labelledby="tab-respuesta">
+          <pre class="xml"><code id="respuesta">Sin respuesta todavía.</code></pre>
+        </div>
+
+        <div id="panel-reglas" class="contenido-pestana oculto" role="tabpanel" aria-labelledby="tab-reglas">
+          <p class="nota">
+            Reglas del capítulo 12 del Manual Técnico que se pueden comprobar sin
+            acceso al padrón de la DNIT. Cada una cita su código de rechazo.
+          </p>
+          <ul id="reglas" class="lista-reglas">
+            <li>Emití una factura para ver el resultado.</li>
+          </ul>
+        </div>
+
+        <div id="panel-inspector" class="contenido-pestana oculto" role="tabpanel" aria-labelledby="tab-inspector">
+          <p class="nota">
+            Pegá un <code>rDE</code> de cualquier origen: se valida contra el XSD
+            oficial, se verifica la firma, se desglosa el CDC y se recalcula el
+            hash del QR con el CSC que indiques.
+          </p>
+          <label class="ancho-total">CSC para verificar el QR
+            <input id="csc-inspector" value="ABCD0000000000000000000000000000" />
+          </label>
+          <label class="ancho-total">XML del documento
+            <textarea id="xml-inspector" rows="8" placeholder="<rDE xmlns=&quot;http://ekuatia.set.gov.py/sifen/xsd&quot;>…"></textarea>
+          </label>
+          <div class="fila-botones">
+            <button type="button" id="inspeccionar">Inspeccionar</button>
+            <button type="button" id="usar-emitido" class="secundario">Usar el último emitido</button>
+          </div>
+          <div id="resultado-inspector"></div>
+        </div>
+
+        <div id="panel-facturas" class="contenido-pestana oculto" role="tabpanel" aria-labelledby="tab-facturas">
+          <p class="nota">
+            Todo lo emitido queda guardado en una base SQLite local. Elegí un
+            período y descargalo entero: el ZIP trae el XML firmado y el KuDE de
+            cada factura, más un índice en CSV.
+          </p>
+
+          <div class="filtros">
+            <label>
+              Período
+              <select id="tipo-periodo">
+                <option value="mes">Mes</option>
+                <option value="semana">Semana</option>
+                <option value="anio">Año</option>
+                <option value="todo">Todo</option>
+              </select>
+            </label>
+
+            <label id="campo-mes">
+              Mes
+              <input type="month" id="valor-mes" />
+            </label>
+
+            <label id="campo-semana" class="oculto">
+              Semana
+              <input type="week" id="valor-semana" />
+            </label>
+
+            <label id="campo-anio" class="oculto">
+              Año
+              <input type="number" id="valor-anio" min="2018" max="2100" step="1" />
+            </label>
+
+            <label>
+              Estado
+              <select id="filtro-estado">
+                <option value="">Todos</option>
+                <option value="aprobado">Aprobado</option>
+                <option value="rechazado">Rechazado</option>
+                <option value="cancelado">Cancelado</option>
+                <option value="generado">Generado</option>
+                <option value="firmado">Firmado</option>
+                <option value="enviado">Enviado</option>
+              </select>
+            </label>
+
+            <label class="ancho-total">
+              Buscar
+              <input type="search" id="filtro-buscar" placeholder="CDC, RUC, razón social o nº de documento" />
+            </label>
+          </div>
+
+          <p id="resumen-facturas" class="resumen-facturas"></p>
+
+          <div class="fila-botones">
+            <button type="button" id="descargar-zip">Descargar ZIP del período</button>
+            <button type="button" id="descargar-csv" class="secundario">Descargar CSV</button>
+            <button type="button" id="respaldar" class="secundario">Respaldar base</button>
+          </div>
+
+          <div class="tabla-envoltorio">
+            <table class="tabla-facturas">
+              <thead>
+                <tr>
+                  <th scope="col">Nº</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Receptor</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Documentos</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-facturas">
+                <tr><td colspan="6">Cargando…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="paginador">
+            <button type="button" id="pagina-anterior" class="secundario">Anterior</button>
+            <span id="indicador-pagina"></span>
+            <button type="button" id="pagina-siguiente" class="secundario">Siguiente</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="demo.js"></script>
+  </body>
+</html>

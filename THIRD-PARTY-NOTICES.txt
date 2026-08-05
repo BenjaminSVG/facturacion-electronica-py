@@ -1,0 +1,79 @@
+LICENCIAS DE TERCEROS
+Factura electrónica · Paraguay
+
+Este programa se distribuye junto con los componentes de abajo. Cada uno
+conserva su propia licencia y sus propios titulares de derechos.
+
+El texto completo de cada licencia viene dentro del paquete correspondiente,
+en app\node_modules\<paquete>\LICENSE.
+
+===============================================================================
+RUNTIME
+===============================================================================
+
+Node.js 22.20.0                                          Licencia MIT
+https://nodejs.org/
+Copyright Node.js contributors.
+Node.js incluye a su vez componentes de terceros (V8, libuv, OpenSSL, zlib,
+c-ares, llhttp, ngtcp2, simdutf, entre otros), cada uno con su licencia. El
+detalle completo está en https://github.com/nodejs/node/blob/main/LICENSE
+
+.NET 10 Runtime y Windows Presentation Foundation        Licencia MIT
+https://github.com/dotnet/runtime  ·  https://github.com/dotnet/wpf
+Copyright (c) .NET Foundation and Contributors.
+
+Microsoft Edge WebView2 (SDK)                            Licencia propia de Microsoft
+https://developer.microsoft.com/microsoft-edge/webview2/
+Copyright (c) Microsoft Corporation.
+El SDK se redistribuye bajo los términos que acompañan al paquete NuGet
+Microsoft.Web.WebView2. El runtime de WebView2 no se distribuye con este
+programa: se usa el que provee Windows.
+
+===============================================================================
+BIBLIOTECAS DEL MOTOR (Node)
+===============================================================================
+
+node-forge 1.4.0                          BSD-3-Clause O GPL-2.0 (a elección)
+https://github.com/digitalbazaar/forge
+Copyright (c) 2010, Digital Bazaar, Inc. Todos los derechos reservados.
+Se usa para generar el certificado de demostración y para leer archivos PKCS#12.
+
+pdfkit 0.15.2                                            Licencia MIT
+https://github.com/foliojs/pdfkit
+Copyright (c) 2014 Devon Govett.
+Se usa para generar el KuDE en PDF.
+
+qrcode 1.5.4                                             Licencia MIT
+https://github.com/soldair/node-qrcode
+Copyright (c) 2012 Ryan Day.
+Se usa para el código QR del KuDE.
+
+xml-crypto 6.1.2                                         Licencia MIT
+https://github.com/node-saml/xml-crypto
+Copyright (c) 2012 Yaron Naveh.
+Se usa para la firma XMLDSig y su verificación.
+
+xmllint-wasm 5.2.0                                       Licencia MIT
+https://github.com/oleg-nesterov/xmllint-wasm
+Compilación a WebAssembly de libxml2, que se distribuye bajo licencia MIT.
+Copyright (c) 1998-2012 Daniel Veillard. Todos los derechos reservados.
+Se usa para validar contra los esquemas XSD sin conexión.
+
+Cada uno de estos paquetes arrastra dependencias propias, también con licencias
+permisivas (MIT, BSD o ISC). El árbol completo se puede listar con:
+
+    npm list --omit=dev --all
+
+===============================================================================
+ESQUEMAS Y DOCUMENTACIÓN OFICIAL
+===============================================================================
+
+Los archivos XSD de la carpeta `schemas/` fueron publicados por la Dirección
+Nacional de Ingresos Tributarios (DNIT, antes SET) de la República del Paraguay
+y se incluyen sin modificación alguna, para poder validar los documentos sin
+conexión a internet. No son obra de este proyecto y se rigen por las
+condiciones que establezca su autor.
+
+Lo mismo vale para el Manual Técnico del SIFEN v150 y sus Notas Técnicas, de
+los que este proyecto deriva su implementación. La trazabilidad de cada
+decisión contra su fuente está en docs/FUENTES.md.

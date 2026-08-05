@@ -1,0 +1,72 @@
+<Window x:Class="FacturacionPy.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Factura electrónica · Paraguay"
+        MinHeight="480" MinWidth="720"
+        WindowStartupLocation="Manual"
+        Background="{StaticResource Fondo}">
+
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="_Archivo">
+        <MenuItem x:Name="MenuRespaldar" Header="_Respaldar base de datos…" Click="RespaldarClick" />
+        <MenuItem x:Name="MenuCarpeta" Header="Abrir carpeta de _datos" Click="AbrirCarpetaClick" />
+        <Separator />
+        <MenuItem Header="_Salir" Click="SalirClick" />
+      </MenuItem>
+      <MenuItem Header="_Ver">
+        <MenuItem Header="_Recargar" InputGestureText="F5" Click="RecargarClick" />
+        <MenuItem Header="Acercar" InputGestureText="Ctrl++" Click="AcercarClick" />
+        <MenuItem Header="Alejar" InputGestureText="Ctrl+-" Click="AlejarClick" />
+        <MenuItem Header="Tamaño normal" InputGestureText="Ctrl+0" Click="ZoomNormalClick" />
+      </MenuItem>
+      <MenuItem Header="A_yuda">
+        <MenuItem Header="_Acerca de" Click="AcercaDeClick" />
+        <MenuItem Header="_Licencias de terceros" Click="LicenciasClick" />
+      </MenuItem>
+    </Menu>
+
+    <!-- Que la aplicación se instale como un programa normal la hace parecer
+         más oficial de lo que es. El aviso queda siempre visible. -->
+    <Border DockPanel.Dock="Bottom" Background="#FFF8EC" BorderBrush="#E3E0DA" BorderThickness="0,1,0,0" Padding="10,5">
+      <TextBlock Foreground="#7A5A1E" FontSize="11" TextWrapping="Wrap"
+                 Text="Certificado de demostración autofirmado y receptor simulado. Los documentos que genera esta aplicación NO tienen validez fiscal y la DNIT no los reconoce." />
+    </Border>
+
+    <Grid>
+      <wv2:WebView2 x:Name="Navegador" Visibility="Collapsed" />
+
+      <!-- Pantalla de arranque, mientras el servidor levanta. -->
+      <StackPanel x:Name="PanelCarga" VerticalAlignment="Center" HorizontalAlignment="Center" Width="440">
+        <TextBlock Text="Factura electrónica · Paraguay"
+                   FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Texto}"
+                   HorizontalAlignment="Center" />
+        <TextBlock x:Name="TextoCarga" Text="Iniciando…" Margin="0,10,0,0"
+                   FontSize="12" Foreground="{StaticResource Suave}"
+                   HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+        <ProgressBar x:Name="BarraCarga" IsIndeterminate="True" Height="3" Margin="0,18,0,0"
+                     Foreground="{StaticResource Acento}" BorderThickness="0" Background="#E3E0DA" />
+      </StackPanel>
+
+      <!-- Pantalla de error, con el detalle real en vez de un "algo salió mal". -->
+      <StackPanel x:Name="PanelError" Visibility="Collapsed" VerticalAlignment="Center"
+                  HorizontalAlignment="Center" Width="620" Margin="24">
+        <TextBlock x:Name="TituloError" Text="No se pudo iniciar la aplicación"
+                   FontSize="16" FontWeight="SemiBold" Foreground="#9A3324" />
+        <TextBlock x:Name="DetalleError" Margin="0,10,0,0" FontSize="12"
+                   Foreground="{StaticResource Texto}" TextWrapping="Wrap" />
+        <TextBox x:Name="RegistroError" Margin="0,14,0,0" Height="220"
+                 FontFamily="Consolas" FontSize="11"
+                 IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                 HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" />
+        <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+          <Button Content="Reintentar" Padding="14,6" Click="ReintentarClick" />
+          <Button x:Name="BotonWebView" Content="Descargar WebView2" Padding="14,6" Margin="8,0,0,0"
+                  Visibility="Collapsed" Click="DescargarWebViewClick" />
+          <Button Content="Copiar detalle" Padding="14,6" Margin="8,0,0,0" Click="CopiarErrorClick" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</Window>

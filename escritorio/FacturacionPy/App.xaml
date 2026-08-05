@@ -1,0 +1,11 @@
+<Application x:Class="FacturacionPy.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <SolidColorBrush x:Key="Fondo" Color="#FBFAF8" />
+    <SolidColorBrush x:Key="Texto" Color="#23211E" />
+    <SolidColorBrush x:Key="Suave" Color="#6D6862" />
+    <SolidColorBrush x:Key="Acento" Color="#2F5D50" />
+  </Application.Resources>
+</Application>

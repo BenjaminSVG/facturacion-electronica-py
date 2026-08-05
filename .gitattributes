@@ -1,0 +1,23 @@
+# Todo el texto se guarda con LF en el repositorio y se entrega según el sistema
+# al hacer checkout. Sin esto, editar en Windows mete CRLF y los diffs quedan
+# llenos de cambios que no cambian nada.
+* text=auto eol=lf
+
+# Los scripts de Windows tienen que llegar con CRLF sí o sí: PowerShell 5.1 y el
+# compilador de Inno Setup no los leen bien con LF.
+*.ps1  text eol=crlf
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+*.iss  text eol=crlf
+
+# Los proyectos de .NET también son de Windows.
+*.csproj text eol=crlf
+*.sln    text eol=crlf
+
+# Binarios: que Git no los toque.
+*.ico  binary
+*.png  binary
+*.pdf  binary
+*.zip  binary
+*.p12  binary
+*.pfx  binary

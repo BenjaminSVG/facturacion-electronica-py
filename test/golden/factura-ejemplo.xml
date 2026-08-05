@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rDE xmlns="http://ekuatia.set.gov.py/sifen/xsd">
+  <dVerFor>150</dVerFor>
+  <DE Id="01800000010001001000000122025031415873260988">
+    <dDVId>8</dDVId>
+    <dFecFirma>2025-03-14T10:30:00</dFecFirma>
+    <dSisFact>1</dSisFact>
+    <gOpeDE>
+      <iTipEmi>1</iTipEmi>
+      <dDesTipEmi>Normal</dDesTipEmi>
+      <dCodSeg>587326098</dCodSeg>
+    </gOpeDE>
+    <gTimb>
+      <iTiDE>1</iTiDE>
+      <dDesTiDE>Factura electrónica</dDesTiDE>
+      <dNumTim>12345678</dNumTim>
+      <dEst>001</dEst>
+      <dPunExp>001</dPunExp>
+      <dNumDoc>0000001</dNumDoc>
+      <dFeIniT>2024-01-01</dFeIniT>
+    </gTimb>
+    <gDatGralOpe>
+      <dFeEmiDE>2025-03-14T10:30:00</dFeEmiDE>
+      <gOpeCom>
+        <iTImp>1</iTImp>
+        <dDesTImp>IVA</dDesTImp>
+        <cMoneOpe>PYG</cMoneOpe>
+        <dDesMoneOpe>Guaraní</dDesMoneOpe>
+      </gOpeCom>
+      <gEmis>
+        <dRucEm>80000001</dRucEm>
+        <dDVEmi>0</dDVEmi>
+        <iTipCont>2</iTipCont>
+        <dNomEmi>Empresa de Ejemplo S.A.</dNomEmi>
+        <dNomFanEmi>Ejemplo</dNomFanEmi>
+        <dDirEmi>Avenida Inventada 1234</dDirEmi>
+        <dNumCas>1234</dNumCas>
+        <cDepEmi>1</cDepEmi>
+        <dDesDepEmi>CAPITAL</dDesDepEmi>
+        <cDisEmi>1</cDisEmi>
+        <dDesDisEmi>ASUNCION (DISTRITO)</dDesDisEmi>
+        <cCiuEmi>1</cCiuEmi>
+        <dDesCiuEmi>ASUNCION (DISTRITO)</dDesCiuEmi>
+        <dTelEmi>021000000</dTelEmi>
+        <dEmailE>facturacion@ejemplo.test</dEmailE>
+        <gActEco>
+          <cActEco>62010</cActEco>
+          <dDesActEco>Actividades de programación informática</dDesActEco>
+        </gActEco>
+      </gEmis>
+      <gDatRec>
+        <iNatRec>1</iNatRec>
+        <iTiOpe>1</iTiOpe>
+        <cPaisRec>PRY</cPaisRec>
+        <dDesPaisRe>Paraguay</dDesPaisRe>
+        <iTiContRec>2</iTiContRec>
+        <dRucRec>80000002</dRucRec>
+        <dDVRec>1</dDVRec>
+        <dNomRec>Cliente de Ejemplo S.R.L.</dNomRec>
+        <dDirRec>Calle Ficticia 567</dDirRec>
+        <dEmailRec>compras@cliente-ejemplo.test</dEmailRec>
+      </gDatRec>
+    </gDatGralOpe>
+    <gDtipDE>
+      <gCamFE>
+        <iIndPres>1</iIndPres>
+        <dDesIndPres>Operación presencial</dDesIndPres>
+      </gCamFE>
+      <gCamCond>
+        <iCondOpe>1</iCondOpe>
+        <dDCondOpe>Contado</dDCondOpe>
+        <gPaConEIni>
+          <iTiPago>1</iTiPago>
+          <dDesTiPag>Efectivo</dDesTiPag>
+          <dMonTiPag>7750000</dMonTiPag>
+          <cMoneTiPag>PYG</cMoneTiPag>
+          <dDMoneTiPag>Guaraní</dDMoneTiPag>
+        </gPaConEIni>
+      </gCamCond>
+      <gCamItem>
+        <dCodInt>SERV-001</dCodInt>
+        <dDesProSer>Desarrollo de software a medida</dDesProSer>
+        <cUniMed>77</cUniMed>
+        <dDesUniMed>UNI</dDesUniMed>
+        <dCantProSer>1</dCantProSer>
+        <gValorItem>
+          <dPUniProSer>5500000</dPUniProSer>
+          <dTotBruOpeItem>5500000</dTotBruOpeItem>
+          <gValorRestaItem>
+            <dTotOpeItem>5500000</dTotOpeItem>
+          </gValorRestaItem>
+        </gValorItem>
+        <gCamIVA>
+          <iAfecIVA>1</iAfecIVA>
+          <dDesAfecIVA>Gravado IVA</dDesAfecIVA>
+          <dPropIVA>100</dPropIVA>
+          <dTasaIVA>10</dTasaIVA>
+          <dBasGravIVA>5000000</dBasGravIVA>
+          <dLiqIVAItem>500000</dLiqIVAItem>
+          <dBasExe>0</dBasExe>
+        </gCamIVA>
+      </gCamItem>
+      <gCamItem>
+        <dCodInt>SERV-002</dCodInt>
+        <dDesProSer>Soporte técnico mensual</dDesProSer>
+        <cUniMed>77</cUniMed>
+        <dDesUniMed>UNI</dDesUniMed>
+        <dCantProSer>3</dCantProSer>
+        <gValorItem>
+          <dPUniProSer>750000</dPUniProSer>
+          <dTotBruOpeItem>2250000</dTotBruOpeItem>
+          <gValorRestaItem>
+            <dTotOpeItem>2250000</dTotOpeItem>
+          </gValorRestaItem>
+        </gValorItem>
+        <gCamIVA>
+          <iAfecIVA>1</iAfecIVA>
+          <dDesAfecIVA>Gravado IVA</dDesAfecIVA>
+          <dPropIVA>100</dPropIVA>
+          <dTasaIVA>10</dTasaIVA>
+          <dBasGravIVA>2045454.54545455</dBasGravIVA>
+          <dLiqIVAItem>204545.45454546</dLiqIVAItem>
+          <dBasExe>0</dBasExe>
+        </gCamIVA>
+      </gCamItem>
+    </gDtipDE>
+    <gTotSub>
+      <dSub10>7750000</dSub10>
+      <dTotOpe>7750000</dTotOpe>
+      <dTotDesc>0</dTotDesc>
+      <dTotDescGlotem>0</dTotDescGlotem>
+      <dTotAntItem>0</dTotAntItem>
+      <dTotAnt>0</dTotAnt>
+      <dPorcDescTotal>0</dPorcDescTotal>
+      <dDescTotal>0</dDescTotal>
+      <dAnticipo>0</dAnticipo>
+      <dRedon>0</dRedon>
+      <dTotGralOpe>7750000</dTotGralOpe>
+      <dIVA10>704545.45454546</dIVA10>
+      <dLiqTotIVA5>0</dLiqTotIVA5>
+      <dLiqTotIVA10>0</dLiqTotIVA10>
+      <dTotIVA>704545.45454546</dTotIVA>
+      <dBaseGrav10>7045454.54545455</dBaseGrav10>
+      <dTBasGraIVA>7045454.54545455</dTBasGraIVA>
+    </gTotSub>
+  </DE>
+</rDE>

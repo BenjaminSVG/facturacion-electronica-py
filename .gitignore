@@ -1,0 +1,24 @@
+node_modules/
+
+# Certificado de prueba: se genera con `npm run cert:demo`.
+# Nunca se versiona material criptográfico, ni siquiera el de juguete.
+certs/
+
+# Bases de datos: son datos del usuario, no del proyecto.
+*.db
+*.db-shm
+*.db-wal
+acceso.json
+
+# Salidas del CLI y de las pruebas.
+salida/
+
+# Compilación de la aplicación de escritorio.
+escritorio/**/bin/
+escritorio/**/obj/
+
+# Empaquetado del instalador. `etapa` pesa 235 MB, `salida` 67 MB y `.cache`
+# guarda el zip de Node: todo se regenera con instalador\empaquetar.ps1.
+instalador/etapa/
+instalador/salida/
+instalador/.cache/

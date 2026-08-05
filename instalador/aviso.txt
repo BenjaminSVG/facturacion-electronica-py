@@ -1,0 +1,51 @@
+FACTURA ELECTRÓNICA · PARAGUAY — LEER ANTES DE INSTALAR
+
+Esto es un proyecto de demostración. NO sirve para facturar de verdad.
+
+Qué hace
+--------
+Genera Documentos Electrónicos siguiendo el Manual Técnico SIFEN v150 y sus 27
+Notas Técnicas: arma el XML, calcula el CDC con su dígito verificador, lo firma
+con XMLDSig, lo valida contra los esquemas XSD oficiales, genera el KuDE en PDF
+con su código QR y guarda todo en una base de datos local.
+
+Qué NO hace
+-----------
+No emite facturas con validez fiscal. El certificado que usa es autofirmado y
+generado por el propio programa, no uno de contribuyente habilitado. El receptor
+al que se envían los documentos es un simulador que corre en tu computadora, no
+el SIFEN. La DNIT no reconoce nada de lo que genera este programa.
+
+Que el simulador diga "Aprobado" no significa que el SIFEN lo aprobaría: el
+SIFEN valida además el timbrado contra el padrón, la vigencia y titularidad del
+certificado, la cadena de confianza y otras reglas que no se pueden comprobar
+sin acceso a sus sistemas.
+
+Dónde quedan tus datos
+----------------------
+El programa se instala en tu carpeta de usuario, sin permisos de administrador.
+Las facturas quedan en una base SQLite en:
+
+    %LOCALAPPDATA%\FacturacionPy\facturas.db
+
+El desinstalador NUNCA toca esa carpeta. Si desinstalás y volvés a instalar,
+vas a encontrar tus facturas como estaban. Si querés borrarlas, hay que hacerlo
+a mano.
+
+Sobre la contraseña
+-------------------
+La primera vez que abrás el programa vas a definir una contraseña. Se guarda
+como hash con sal (scrypt), nunca en claro, y no se puede recuperar: si la
+perdés, hay que borrar el archivo acceso.json de esa carpeta, lo que no afecta
+a las facturas.
+
+La contraseña impide que otra persona abra el programa. NO cifra la base de
+datos: quien tenga acceso al disco puede leer el archivo con cualquier
+herramienta de SQLite.
+
+Sobre el aviso de Windows
+-------------------------
+Este instalador no está firmado con un certificado de firma de código, así que
+Windows SmartScreen va a mostrar "Editor desconocido". Para continuar hay que
+elegir "Más información" y después "Ejecutar de todas formas". Firmar requiere
+un certificado pago.

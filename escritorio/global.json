@@ -1,0 +1,8 @@
+{
+  "//": "Se fija el SDK estable. Sin esto, dotnet toma el 10.0.400-preview que hay en esta máquina y avisa que no tiene soporte.",
+  "sdk": {
+    "version": "10.0.300",
+    "rollForward": "latestFeature",
+    "allowPrerelease": false
+  }
+}

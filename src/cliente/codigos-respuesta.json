@@ -1,0 +1,2944 @@
+{
+ "_nota": "Códigos de respuesta y validación del SIFEN. Extraídos del Manual Técnico v150 (capítulo 12) y de las Notas Técnicas 1 a 27. Ver docs/FUENTES.md.",
+ "_limitacion": "Las tablas del PDF parten las celdas en varias líneas: el campo 'mensaje' puede quedar truncado. El código, el identificador de validación y el efecto son fiables; el texto es orientativo. Las filas con 'origen' terminado en '§' se transcribieron a mano.",
+ "_extraido": "2026-08-02",
+ "_total": 367,
+ "codigos": [
+  {
+   "id": "AA01",
+   "codigo": "0001",
+   "mensaje": "Certificado de Transmisor",
+   "observacion": "Versión incorrecta",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AA02",
+   "codigo": "0002",
+   "mensaje": "Plazo de validez del Certificado",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AA03",
+   "codigo": "0003",
+   "mensaje": "Cadena de Certificación",
+   "observacion": "Certificado del PSC revocado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AA04",
+   "codigo": "0004",
+   "mensaje": "LCR del Certificado Transmisor",
+   "observacion": "LCR indisponible",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AA05",
+   "codigo": "0005",
+   "mensaje": "Certificado del transmisor",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AA06",
+   "codigo": "0006",
+   "mensaje": "Certificado Raíz no pertenece al",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AA07",
+   "codigo": "0007",
+   "mensaje": "del emisor en el certificado",
+   "observacion": "en caso de ser del tipo de Persona Física el RUC,",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AB01",
+   "codigo": "0100",
+   "mensaje": "Fallo de schema XML del área de datos",
+   "observacion": "R 150",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "AB05",
+   "codigo": "0104",
+   "mensaje": "Existe algún namespace diferente del namespace estándar del DE",
+   "observacion": "R 150",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "AB06",
+   "codigo": "0105",
+   "mensaje": "Existe(n) carácter(es) de edición en el inicio o en el final del mensaje, o",
+   "observacion": "R 150",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "AB07",
+   "codigo": "0107",
+   "mensaje": "Utilizado prefijo en el namespace",
+   "observacion": "R 150",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "AC01",
+   "codigo": "0120",
+   "mensaje": "Certificado inválido",
+   "observacion": "No existe certificado de firma en el mensaje; no se aceptan certificados del PSC; KeyUsage no define firma digital y no repudio",
+   "efecto": "R",
+   "origen": "MT150 §12.2.4"
+  },
+  {
+   "id": "AC06",
+   "codigo": "0125",
+   "mensaje": "Certificado de firma revocado",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AC07",
+   "codigo": "0126",
+   "mensaje": "Certificado raíz no corresponde al MIC",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AD01",
+   "codigo": "0139",
+   "mensaje": "0120 AE20",
+   "observacion": "Firma digital",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "AD01",
+   "codigo": "0140",
+   "mensaje": "Firma difiere del estándar",
+   "observacion": "No fue firmado el documento completo (falta Reference URI en la firma); Transform Algorithm previsto en la firma (C14N y Enveloped) no informado",
+   "efecto": "R",
+   "origen": "MT150 §12.2.5"
+  },
+  {
+   "id": "AD02",
+   "codigo": "0141",
+   "mensaje": "Valor de la firma (SignatureValue) diferente del calculado por el PKI",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150 §12.2.5"
+  },
+  {
+   "id": "AD03",
+   "codigo": "0142",
+   "mensaje": "RUC del certificado utilizado para firmar no pertenece al Contribuyente emisor",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150 §12.2.5"
+  },
+  {
+   "id": "AE01",
+   "codigo": "0160",
+   "mensaje": "XML malformado",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AE02",
+   "codigo": "0161",
+   "mensaje": "Servidor de procesamiento momentáneamente sin",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AE03",
+   "codigo": "0162",
+   "mensaje": "Servidor de procesamiento paralizado, sin tiempo de",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AE04",
+   "codigo": "0163",
+   "mensaje": "Versión del formato del WS no soportada",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "AF04",
+   "codigo": "0183",
+   "mensaje": "pertenece a un contribuyente activo en la base",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BA01",
+   "codigo": "0199",
+   "mensaje": "0180 BB20",
+   "observacion": "control de llamada de los WS",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BA01",
+   "codigo": "0200",
+   "mensaje": "Mensaje de datos de entrada del WS",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BB01",
+   "codigo": "0219",
+   "mensaje": "0200 BC20",
+   "observacion": "Mensaje de entrada del WS SiRecepDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BC01",
+   "codigo": "0239",
+   "mensaje": "0220 BD20",
+   "observacion": "Información de control de la llamada al WS",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BD01",
+   "codigo": "0259",
+   "mensaje": "0260 BE20",
+   "observacion": "SiRecepDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BC01",
+   "codigo": "0260",
+   "mensaje": "Autorización del DE satisfactoria",
+   "observacion": "",
+   "efecto": "N",
+   "origen": "MT150"
+  },
+  {
+   "id": "BD01",
+   "codigo": "0270",
+   "mensaje": "Mensaje de datos de entrada del WS",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BE01",
+   "codigo": "0279",
+   "mensaje": "0270 BF20",
+   "observacion": "Área de datos del WS SiRecepDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BF01",
+   "codigo": "0299",
+   "mensaje": "0280 BG20",
+   "observacion": "Mensaje de entrada del WS SiRecepLoteDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BF01",
+   "codigo": "0300",
+   "mensaje": "Lote recibido con éxito",
+   "observacion": "",
+   "efecto": "A",
+   "origen": "MT150"
+  },
+  {
+   "id": "BF02",
+   "codigo": "0301",
+   "mensaje": "Lote no encolado para procesamiento",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BG01",
+   "codigo": "0319",
+   "mensaje": "0300 BH20",
+   "observacion": "Información de control de la llamada al WS",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BG01",
+   "codigo": "0320",
+   "mensaje": "Mensaje de datos de entrada del WS",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BH01",
+   "codigo": "0339",
+   "mensaje": "0320 BI20",
+   "observacion": "SiRecepLoteDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BH01",
+   "codigo": "0340",
+   "mensaje": "RUC del certificado de conexión no autorizado",
+   "observacion": "solo puede ser",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BI01",
+   "codigo": "0359",
+   "mensaje": "0340 BJ20",
+   "observacion": "Área de datos del WS SiRecepLoteDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BI01",
+   "codigo": "0360",
+   "mensaje": "Lote inexistente",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BI02",
+   "codigo": "0361",
+   "mensaje": "Lote en procesamiento",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BI03",
+   "codigo": "0362",
+   "mensaje": "Procesamiento de lote concluido",
+   "observacion": "",
+   "efecto": "A",
+   "origen": "MT150"
+  },
+  {
+   "id": "B104",
+   "codigo": "0363",
+   "mensaje": "Lotes con tipos distintos de DE",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BJ01",
+   "codigo": "0379",
+   "mensaje": "0360 BK20",
+   "observacion": "Mensaje de entrada del WS SiResultLoteDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BK01",
+   "codigo": "0399",
+   "mensaje": "0380 BL20",
+   "observacion": "Información de control de la llamada al WS",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BL01",
+   "codigo": "0419",
+   "mensaje": "0400 BM20",
+   "observacion": "SiResultLoteDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "DE01",
+   "codigo": "0420",
+   "mensaje": "CDC inexistente",
+   "observacion": "No existe DE consultado",
+   "efecto": "R",
+   "origen": "MT150 §9.4"
+  },
+  {
+   "id": "DE02",
+   "codigo": "0422",
+   "mensaje": "CDC encontrado",
+   "observacion": "Éxito en la consulta",
+   "efecto": "A",
+   "origen": "MT150 §9.4"
+  },
+  {
+   "id": "BM01",
+   "codigo": "0439",
+   "mensaje": "0420 BN20",
+   "observacion": "Área de datos del WS SiResultLoteDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BM01",
+   "codigo": "0460",
+   "mensaje": "Mensaje de datos de entrada del WS",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BN01",
+   "codigo": "0479",
+   "mensaje": "0460 BO20",
+   "observacion": "Mensaje de entrada del WS SiConsDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BO01",
+   "codigo": "0499",
+   "mensaje": "0480 BS20",
+   "observacion": "Información de control de la llamada al WS",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "RUC01",
+   "codigo": "0500",
+   "mensaje": "RUC no existe",
+   "observacion": "El RUC consultado no existe en el Sistema",
+   "efecto": "R",
+   "origen": "MT141 §9.6"
+  },
+  {
+   "id": "RUC02",
+   "codigo": "0501",
+   "mensaje": "RUC sin permiso consulta WS",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT141 §9.6"
+  },
+  {
+   "id": "RUC03",
+   "codigo": "0502",
+   "mensaje": "RUC encontrado",
+   "observacion": "Éxito en la consulta",
+   "efecto": "A",
+   "origen": "MT141 §9.6"
+  },
+  {
+   "id": "BS01",
+   "codigo": "0559",
+   "mensaje": "0500 BT20",
+   "observacion": "SiConsDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BT01",
+   "codigo": "0579",
+   "mensaje": "0560 BU20",
+   "observacion": "Área de datos del WS SiConsDE",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "BU01",
+   "codigo": "0600",
+   "mensaje": "Evento registrado correctamente",
+   "observacion": "",
+   "efecto": "A",
+   "origen": "MT150"
+  },
+  {
+   "id": "A002",
+   "codigo": "1000",
+   "mensaje": "CDC no correspondiente con las informaciones",
+   "observacion": "El CDC no es compatible con las informaciones de los campos del",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BJ01",
+   "codigo": "1000",
+   "mensaje": "siConsDE superior a",
+   "observacion": "KB.",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "BS01",
+   "codigo": "1000",
+   "mensaje": "siRecepEvento superior a",
+   "observacion": "KB.",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "A002a",
+   "codigo": "1001",
+   "mensaje": "CDC duplicado",
+   "observacion": "Ya fue autorizado otro documento con coincidencia simultánea de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "A002b",
+   "codigo": "1002",
+   "mensaje": "Documento electrónico duplicado",
+   "observacion": "3) Número de documento (C007)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "A003",
+   "codigo": "1003",
+   "mensaje": "DV del CDC inválido",
+   "observacion": "Valor incorrecto del dígito verificador informado según algoritmo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "A004a",
+   "codigo": "1004",
+   "mensaje": "La fecha y hora de la firma digital es adelantada",
+   "observacion": "La fecha y hora de la firma digital no debe ser posterior a la fecha y",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "A004b",
+   "codigo": "1005",
+   "mensaje": "Transmisión extemporánea del DE",
+   "observacion": "referencia la fecha y hora de la Firma Digital (A004) AO",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "B002",
+   "codigo": "1050",
+   "mensaje": "Tipo de emisión inválido en esta etapa",
+   "observacion": "El tipo de emisión en contingencia (B002=2) no permitida en esta",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "B003",
+   "codigo": "1051",
+   "mensaje": "Descripción del tipo de emisión no corresponde",
+   "observacion": "Descripción del tipo de emisión no coincidente a lo informado en el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "C003",
+   "codigo": "1100",
+   "mensaje": "Descripción del tipo de documento electrónico no",
+   "observacion": "Descripción del tipo de documento electrónico no coincidente a lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "C004",
+   "codigo": "1101",
+   "mensaje": "Número de timbrado inválido",
+   "observacion": "Número de timbrado no corresponde al RUC ni al Tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "C004a",
+   "codigo": "1102",
+   "mensaje": "Número de timbrado no corresponde al medio de",
+   "observacion": "Medio de generación incorrecto en el sistema de Timbrado de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "C004b",
+   "codigo": "1103",
+   "mensaje": "El número de timbrado no se encuentra",
+   "observacion": "Número de timbrado no vigente",
+   "efecto": "R",
+   "origen": "NT001"
+  },
+  {
+   "id": "C004c",
+   "codigo": "1104",
+   "mensaje": "El número de timbrado informado no se encuentra",
+   "observacion": "El número de timbrado informado no se encuentra activo en la base",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "C005",
+   "codigo": "1105",
+   "mensaje": "Código de establecimiento incorrecto",
+   "observacion": "El código de establecimiento no corresponde al timbrado autorizado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "C006",
+   "codigo": "1106",
+   "mensaje": "Código de punto de expedición incorrecto",
+   "observacion": "El código de punto de expedición no corresponde al timbrado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "C008",
+   "codigo": "1107",
+   "mensaje": "Fecha de inicio de vigencia del timbrado",
+   "observacion": "Fecha de inicio de vigencia del timbrado no corresponde a la fecha",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "C009",
+   "codigo": "1108",
+   "mensaje": "Fecha fin de vigencia del timbrado incorrecta",
+   "observacion": "Fecha fin de vigencia del timbrado no corresponde al timbrado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "C007",
+   "codigo": "1109",
+   "mensaje": "Número de documento ha sido inutilizado",
+   "observacion": "El número de documento que pertenece al número de Timbrado,",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D101",
+   "codigo": "1149",
+   "mensaje": "1100 D132",
+   "observacion": "los Documentos Electrónicos B099)",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "D002",
+   "codigo": "1150",
+   "mensaje": "inválida por retraso",
+   "observacion": "transmisión al SIFEN, la diferencia no debe ser mayor a 720 horas",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D002f",
+   "codigo": "1151",
+   "mensaje": "La fecha y hora de emisión del DE informada es",
+   "observacion": "Cuando la fecha y hora de emisión del DE es posterior a la fecha y",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D002a",
+   "codigo": "1156",
+   "mensaje": "Fecha y hora de emisión del DE es anterior a la",
+   "observacion": "La fecha y hora de emisión del DE debe ser posterior al 22 de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D010",
+   "codigo": "1200",
+   "mensaje": "comercial es obligatorio informar para el tipo de",
+   "observacion": "(D010) es obligatorio informar para todos los tipos de documentos",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D011",
+   "codigo": "1202",
+   "mensaje": "Tipo de transacción no informado para el",
+   "observacion": "Electrónica, Factura electrónica de Exportación, Factura Electrónica",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D012",
+   "codigo": "1203",
+   "mensaje": "Descripción del tipo de transacción no",
+   "observacion": "Descripción del tipo de transacción no coincidente con lo informado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D013",
+   "codigo": "1204",
+   "mensaje": "Tipo de impuesto afectado no informado",
+   "observacion": "Es obligatorio informar el tipo de impuesto afectado para Factura",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D014",
+   "codigo": "1205",
+   "mensaje": "La descripción del tipo de impuesto afectado no",
+   "observacion": "Descripción del tipo de impuesto afectado no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D016",
+   "codigo": "1206",
+   "mensaje": "Descripción de la moneda de la operación no",
+   "observacion": "Descripción de la moneda de la operación no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D017",
+   "codigo": "1207",
+   "mensaje": "Condición del tipo de cambio no informada",
+   "observacion": "Si la moneda de la operación es distinta a PYG (D015≠PYG), es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D017a",
+   "codigo": "1208",
+   "mensaje": "Condición del tipo de cambio no requerida",
+   "observacion": "Si la moneda de la operación es igual a PYG (D015=PYG), la",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D018",
+   "codigo": "1209",
+   "mensaje": "Tipo de cambio de la operación no informado",
+   "observacion": "Si la condición del tipo de cambio es global (D017=1), es obligatorio",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D020",
+   "codigo": "1211",
+   "mensaje": "Descripción de la condición del anticipo no",
+   "observacion": "Descripción del tipo de la condición del anticipo no coincidente con",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D011a",
+   "codigo": "1216",
+   "mensaje": "Tipo de transacción no",
+   "observacion": "No informar el tipo de transacción",
+   "efecto": "R",
+   "origen": "NT006"
+  },
+  {
+   "id": "D031",
+   "codigo": "1220",
+   "mensaje": "Código de la obligación afectada inexistente",
+   "observacion": "Debe ser un código según la tabla 12 - Tipo de",
+   "efecto": "R",
+   "origen": "NT018"
+  },
+  {
+   "id": "D032",
+   "codigo": "1221",
+   "mensaje": "Descripción de la obligación afectada no",
+   "observacion": "Descripción de la obligación afectada no",
+   "efecto": "R",
+   "origen": "NT018"
+  },
+  {
+   "id": "D201",
+   "codigo": "1249",
+   "mensaje": "1200 E012",
+   "observacion": "Campos de datos del Timbrado (C001 -",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "D101",
+   "codigo": "1250",
+   "mensaje": "RUC del emisor inexistente",
+   "observacion": "El RUC informado no existe en la base de datos",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D101a",
+   "codigo": "1251",
+   "mensaje": "RUC del Emisor inhabilitado",
+   "observacion": "RUC no se encuentra habilitado para",
+   "efecto": "R",
+   "origen": "NT004"
+  },
+  {
+   "id": "D102",
+   "codigo": "1253",
+   "mensaje": "Dígito Verificador del RUC del emisor incorrecto",
+   "observacion": "El Dígito Verificador ingresado no corresponde al módulo 11 del",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D112",
+   "codigo": "1254",
+   "mensaje": "Descripción del departamento de emisión no",
+   "observacion": "Descripción del departamento de emisión no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D111",
+   "codigo": "1255",
+   "mensaje": "El Departamento, el Distrito y la Ciudad de",
+   "observacion": "Debe haber relación entre el departamento (D111), el distrito (D113)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D114",
+   "codigo": "1256",
+   "mensaje": "Es obligatorio indicar la descripción del código de",
+   "observacion": "Si se informa el código del distrito de emisión (D113), es obligatorio",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D114a",
+   "codigo": "1257",
+   "mensaje": "Descripción del distrito de emisión no",
+   "observacion": "Descripción del distrito de emisión no coincidente con lo informado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D115",
+   "codigo": "1258",
+   "mensaje": "La ciudad de emisión no corresponde al",
+   "observacion": "El código de la ciudad de emisión (D115) debe corresponder al",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D115a",
+   "codigo": "1259",
+   "mensaje": "La ciudad de emisión no corresponde al distrito",
+   "observacion": "El código de la ciudad de emisión (D115) debe corresponder al",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D116",
+   "codigo": "1260",
+   "mensaje": "Descripción de la ciudad de emisión no",
+   "observacion": "Descripción de la ciudad de emisión no coincidente con lo informado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D131",
+   "codigo": "1261",
+   "mensaje": "Código de actividad económica incorrecto",
+   "observacion": "La actividad económica seleccionada no corresponde a lo declarado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D132",
+   "codigo": "1262",
+   "mensaje": "Descripción de la actividad económica no",
+   "observacion": "Descripción de la actividad económica no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E020",
+   "codigo": "1262",
+   "mensaje": "1261 E322",
+   "observacion": "C099)",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "D105",
+   "codigo": "1263",
+   "mensaje": "Nombre o razón social del emisor del DE inválido",
+   "observacion": "generado en ambiente de prueba - sin valor comercial ni fiscal\".",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D101c",
+   "codigo": "1264",
+   "mensaje": "RUC del emisor no está habilitado para utilizar",
+   "observacion": "RUC del emisor no está habilitado para utilizar el servicio síncrono",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D202",
+   "codigo": "1300",
+   "mensaje": "El tipo de operación no compatible con la",
+   "observacion": "naturaleza del receptor es No contribuyente (D201=2), el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D204",
+   "codigo": "1301",
+   "mensaje": "Descripción del país receptor no corresponde al",
+   "observacion": "La descripción del país del receptor no coincidente con lo informado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D205",
+   "codigo": "1302",
+   "mensaje": "Es obligatorio informar el tipo de contribuyente",
+   "observacion": "Si la naturaleza del receptor es contribuyente (D201=1) el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D205a",
+   "codigo": "1303",
+   "mensaje": "Tipo de contribuyente receptor inválido",
+   "observacion": "Si la naturaleza del receptor es NO contribuyente (D201=2), el tipo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D206",
+   "codigo": "1304",
+   "mensaje": "Es obligatorio informar el RUC del receptor",
+   "observacion": "Si la naturaleza del receptor es contribuyente (D201=1), el RUC del",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D206a",
+   "codigo": "1305",
+   "mensaje": "RUC del receptor no requerido",
+   "observacion": "Si la naturaleza del receptor es NO contribuyente (D201=2), el RUC",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D206b",
+   "codigo": "1306",
+   "mensaje": "RUC del receptor inexistente en la base de datos",
+   "observacion": "El RUC informado no existe en la base de datos de Marangatu",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D206c",
+   "codigo": "1307",
+   "mensaje": "El RUC se encuentra inactivo para el tipo de",
+   "observacion": "el RUC del receptor en Marangatu debe contar con un estado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D206d",
+   "codigo": "1308",
+   "mensaje": "El RUC del receptor se encuentra inactivo para el",
+   "observacion": "receptor en Marangatu debe contar con un estado distinto a",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D207",
+   "codigo": "1309",
+   "mensaje": "Dígito Verificador del RUC del receptor incorrecto",
+   "observacion": "El Dígito Verificador ingresado no corresponde al módulo 11 del",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D208",
+   "codigo": "1310",
+   "mensaje": "Es obligatorio informar el tipo de documento de",
+   "observacion": "Si la naturaleza del receptor es NO contribuyente (D201=2) y el tipo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D208a",
+   "codigo": "1311",
+   "mensaje": "Tipo de documento de identidad del receptor",
+   "observacion": "Si la naturaleza del receptor es contribuyente (D201=1), el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D209",
+   "codigo": "1312",
+   "mensaje": "Descripción del tipo de documento de identidad",
+   "observacion": "Si se informa el código de tipo de documento de identidad (D208),",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D209a",
+   "codigo": "1313",
+   "mensaje": "Descripción del tipo de documento de identidad",
+   "observacion": "La descripción del tipo de documento de identidad del receptor no",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D210",
+   "codigo": "1314",
+   "mensaje": "Es obligatorio informar el",
+   "observacion": "Si la naturaleza del receptor es NO contribuyente",
+   "efecto": "R",
+   "origen": "NT023"
+  },
+  {
+   "id": "D201",
+   "codigo": "1315",
+   "mensaje": "Naturaleza del Receptor inválida para el tipo",
+   "observacion": "Si el tipo de documento es Autofactura (C002=4), la naturaleza del",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D202a",
+   "codigo": "1316",
+   "mensaje": "El tipo de operación no compatible con el tipo",
+   "observacion": "Si la transacción se documenta con Autofactura (C002=4), el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D206e",
+   "codigo": "1317",
+   "mensaje": "RUC del Receptor inválido para el tipo de",
+   "observacion": "Si el tipo de documento es Autofactura (C002=4), el RUC del",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D213",
+   "codigo": "1318",
+   "mensaje": "Dirección del receptor no informado para el tipo",
+   "observacion": "Si el tipo de documento electrónico informado es Nota de remisión",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D208b",
+   "codigo": "1319",
+   "mensaje": "operación",
+   "observacion": "puede ser innominado (D208=5), cuando el tipo de",
+   "efecto": "R",
+   "origen": "NT010"
+  },
+  {
+   "id": "D203",
+   "codigo": "1320",
+   "mensaje": "Código de país del receptor inválido para el tipo",
+   "observacion": "ser diferente a PRY (D203≠PRY).",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D208c",
+   "codigo": "1321",
+   "mensaje": "del receptor incorrecto para el",
+   "observacion": "guaraníes (cuando la moneda es extranjera) o el total",
+   "efecto": "R",
+   "origen": "NT024"
+  },
+  {
+   "id": "D208d",
+   "codigo": "1322",
+   "mensaje": "El tipo de documento de identidad del receptor no",
+   "observacion": "Si la naturaleza del receptor es Contribuyente (D201=1) o el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D208d",
+   "codigo": "1323",
+   "mensaje": "El tipo de documento de identidad",
+   "observacion": "Si la naturaleza del receptor es Contribuyente",
+   "efecto": "R",
+   "origen": "NT002"
+  },
+  {
+   "id": "D210a",
+   "codigo": "1323",
+   "mensaje": "El número de documento de identidad del",
+   "observacion": "Si la naturaleza del receptor es contribuyente (D201=1) o el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D219",
+   "codigo": "1324",
+   "mensaje": "Es obligatorio informar el departamento del",
+   "observacion": "Cuando se informa la dirección del receptor (D213) y el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D220",
+   "codigo": "1325",
+   "mensaje": "Descripción del departamento del",
+   "observacion": "Descripción del departamento del receptor no",
+   "efecto": "R",
+   "origen": "NT010"
+  },
+  {
+   "id": "D222",
+   "codigo": "1326",
+   "mensaje": "Descripción del distrito del receptor",
+   "observacion": "Descripción del distrito del receptor no",
+   "efecto": "R",
+   "origen": "NT017"
+  },
+  {
+   "id": "D223",
+   "codigo": "1327",
+   "mensaje": "Es obligatorio informar la",
+   "observacion": "Cuando se informa la dirección del receptor (D213) y el tipo",
+   "efecto": "R",
+   "origen": "NT003"
+  },
+  {
+   "id": "D223a",
+   "codigo": "1328",
+   "mensaje": "El Departamento, el Distrito y la Ciudad del",
+   "observacion": "Debe haber relación entre el departamento (D219), el distrito",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D224",
+   "codigo": "1329",
+   "mensaje": "Descripción de la ciudad del",
+   "observacion": "Descripción de la ciudad del receptor no",
+   "efecto": "R",
+   "origen": "NT017"
+  },
+  {
+   "id": "D218",
+   "codigo": "1330",
+   "mensaje": "Es obligatorio informar el número de casa del",
+   "observacion": "Si se informa la dirección del receptor (D213) es obligatorio informar",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "D208e",
+   "codigo": "1331",
+   "mensaje": "informado no se encuentra",
+   "observacion": "de Remisión Electrónica (C002 = 5, 6, 7), el tipo de",
+   "efecto": "R",
+   "origen": "NT023"
+  },
+  {
+   "id": "D202b",
+   "codigo": "1332",
+   "mensaje": "compatible para un Organismo",
+   "observacion": "Organismo o Entidad del Estado (OEE), el tipo de",
+   "efecto": "R",
+   "origen": "NT020"
+  },
+  {
+   "id": "D208f",
+   "codigo": "1333",
+   "mensaje": "Tipo de documento de",
+   "observacion": "El Tipo de documento de identidad del receptor",
+   "efecto": "R",
+   "origen": "NT023"
+  },
+  {
+   "id": "D210b",
+   "codigo": "1334",
+   "mensaje": "identidad del receptor no es",
+   "observacion": "(D201=1) el número de documento de identidad",
+   "efecto": "R",
+   "origen": "NT023"
+  },
+  {
+   "id": "D208g",
+   "codigo": "1335",
+   "mensaje": "identidad del receptor es",
+   "observacion": "(D201=2), el tipo de documento de identidad del",
+   "efecto": "R",
+   "origen": "NT023"
+  },
+  {
+   "id": "E010a",
+   "codigo": "1351",
+   "mensaje": "Grupo de campos que componen la FE no",
+   "observacion": "Si el tipo de documento electrónico informado es distinto a FE",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E012",
+   "codigo": "1352",
+   "mensaje": "Descripción del indicador de presencia no",
+   "observacion": "La descripción del indicador de presencia no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E400",
+   "codigo": "1399",
+   "mensaje": "1350 E506",
+   "observacion": "Campos generales del Documento Electrónico (D001 –",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E020",
+   "codigo": "1400",
+   "mensaje": "Grupo de informaciones de Compras",
+   "observacion": "El grupo de informaciones de Compras Públicas es",
+   "efecto": "R",
+   "origen": "NT026"
+  },
+  {
+   "id": "E020a",
+   "codigo": "1401",
+   "mensaje": "Grupo de informaciones de Compras Públicas",
+   "observacion": "El grupo de informaciones de Compras Públicas solo es permitido",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E025",
+   "codigo": "1402",
+   "mensaje": "Fecha de emisión del código de contratación",
+   "observacion": "La fecha de emisión del código de contratación (E025) no puede ser",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E400",
+   "codigo": "1450",
+   "mensaje": "seleccionado es obligatorio informar el grupo de",
+   "observacion": "Crédito/Débito Electrónica (C002=5 o 6), es obligatorio informar el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E400a",
+   "codigo": "1451",
+   "mensaje": "seleccionado no se requiere informar el grupo de",
+   "observacion": "de Crédito/Débito Electrónica (C002≠5 o 6), el grupo de campos que",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E402",
+   "codigo": "1452",
+   "mensaje": "Descripción del motivo de emisión no",
+   "observacion": "Descripción del motivo de emisión de la Nota de Crédito/Débito",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E600",
+   "codigo": "1500",
+   "mensaje": "seleccionado es obligatorio informar la condición",
+   "observacion": "Electrónica o Autofactura Electrónica (C002=1 o C002=4), es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E600a",
+   "codigo": "1501",
+   "mensaje": "seleccionado no se requiere informar la condición",
+   "observacion": "Factura Electrónica y Autofactura Electrónica (C002≠1 y C002≠4), la",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E602",
+   "codigo": "1502",
+   "mensaje": "Descripción de la condición de la operación no",
+   "observacion": "Descripción de la condición de la operación no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E601",
+   "codigo": "1503",
+   "mensaje": "Condición de la operación inválida para el tipo de",
+   "observacion": "Si el tipo de documento es Autofactura Electrónica (C002=4) es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E605a",
+   "codigo": "1551",
+   "mensaje": "pago de la operación al contado o del monto de la",
+   "observacion": "existe monto de entrega inicial (E645), es obligatorio informar el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E606",
+   "codigo": "1553",
+   "mensaje": "Tipo de pago inválido",
+   "observacion": "de presencia seleccionado debe ser Operación bancaria (E011=5)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E607",
+   "codigo": "1554",
+   "mensaje": "Descripción del tipo de pago no corresponde al",
+   "observacion": "Descripción del tipo de pago no coincidente con lo informado en el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E610",
+   "codigo": "1555",
+   "mensaje": "Descripción de la moneda no corresponde al",
+   "observacion": "Descripción de la moneda por tipo de pago no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E611",
+   "codigo": "1556",
+   "mensaje": "Tipo de cambio no informado para la moneda por",
+   "observacion": "Si la moneda por tipo de pago es distinta a guaraníes (E609≠PYG),",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E611a",
+   "codigo": "1557",
+   "mensaje": "Tipo de cambio informado es inválido para la",
+   "observacion": "Si la moneda por tipo de pago es igual a guaraníes (E609=PYG), el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E622",
+   "codigo": "1602",
+   "mensaje": "Descripción de la denominación de la tarjeta no",
+   "observacion": "Descripción de la denominación de la tarjeta (E622) no coincidente",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E623",
+   "codigo": "1603",
+   "mensaje": "RUC de la procesadora de tarjeta inexistente",
+   "observacion": "RUC de la procesadora de tarjeta (E623) inexistente en la base de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E624",
+   "codigo": "1604",
+   "mensaje": "Digito verificador del RUC de la procesadora de",
+   "observacion": "El Dígito verificador ingresado (E624) no corresponde al módulo 11",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E630",
+   "codigo": "1650",
+   "mensaje": "entrega inicial de la operación en cheque es",
+   "observacion": "obligatorio informar el grupo de los campos que describen el pago o",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E630a",
+   "codigo": "1651",
+   "mensaje": "entrega inicial de la operación en cheque no",
+   "observacion": "grupo de los campos que describen el pago o entrega inicial de la",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E640",
+   "codigo": "1700",
+   "mensaje": "Grupo de los campos que describen la forma de",
+   "observacion": "Si la condición de la operación seleccionada es igual a Crédito",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E640a",
+   "codigo": "1701",
+   "mensaje": "Grupo de los campos que describen la forma de",
+   "observacion": "Si la condición de la operación seleccionada es distinta a Crédito",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E642",
+   "codigo": "1702",
+   "mensaje": "Descripción de la condición de la operación a",
+   "observacion": "Descripción de la condición de la operación a crédito no coincidente",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E643",
+   "codigo": "1703",
+   "mensaje": "Plazo del crédito es obligatorio",
+   "observacion": "Si la condición de la operación a crédito seleccionada es igual a",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E643a",
+   "codigo": "1704",
+   "mensaje": "Plazo del crédito no requerido",
+   "observacion": "Si la condición de la operación a crédito seleccionada es distinta a",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E644",
+   "codigo": "1705",
+   "mensaje": "Cantidad de cuotas es obligatorio",
+   "observacion": "Si la condición de la operación a crédito seleccionada es igual a",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E644a",
+   "codigo": "1706",
+   "mensaje": "Cantidad de cuotas no requerida",
+   "observacion": "Si la condición de la operación a crédito seleccionada es distinta a",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E650",
+   "codigo": "1750",
+   "mensaje": "Grupo de los campos que describen las cuotas es",
+   "observacion": "Si la condición de la operación a crédito seleccionada es igual a",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E650a",
+   "codigo": "1751",
+   "mensaje": "Grupo de los campos que describen las cuotas no",
+   "observacion": "Si la condición de la operación a crédito seleccionada es distinta a",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E704",
+   "codigo": "1799",
+   "mensaje": "1750 E727",
+   "observacion": "E659)",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E704",
+   "codigo": "1800",
+   "mensaje": "Código de DNCP - Nivel General es obligatorio",
+   "observacion": "Si el tipo de operación seleccionado es igual a B2G (D202=3), es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E704",
+   "codigo": "1801",
+   "mensaje": "Código de DNCP - Nivel General es",
+   "observacion": "Si el tipo de operación seleccionado es igual a B2G",
+   "efecto": "",
+   "origen": "NT026"
+  },
+  {
+   "id": "E705",
+   "codigo": "1801",
+   "mensaje": "Código de DNCP – Nivel Específico es obligatorio",
+   "observacion": "Si se informa el Código de DNCP – Nivel General (E704) es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E710",
+   "codigo": "1802",
+   "mensaje": "Descripción de la unidad de medida no",
+   "observacion": "Descripción de la unidad de medida no coincidente con lo informado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E713",
+   "codigo": "1804",
+   "mensaje": "Descripción del país de origen del producto no",
+   "observacion": "Descripción del país de origen del producto no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E720",
+   "codigo": "1849",
+   "mensaje": "1800 EA050",
+   "observacion": "Campos que describen los ítems de la operación (E700-",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E720",
+   "codigo": "1850",
+   "mensaje": "Grupo de los campos que describen los precios,",
+   "observacion": "valor total por ítem (E720) es obligatorio para todos los tipos de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E720a",
+   "codigo": "1851",
+   "mensaje": "Grupo de los campos que describen los precios,",
+   "observacion": "Remisión Electrónica (C002=7), el grupo de los campos que",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "EA003",
+   "codigo": "1852",
+   "mensaje": "Porcentaje de descuento particular por ítem no",
+   "observacion": "Si se informa el campo de descuento por ítem (EA002) con un monto",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "EA008",
+   "codigo": "1853",
+   "mensaje": "Error en el cálculo del valor total de la operación",
+   "observacion": "EA008 debe corresponder al cálculo aritmético:",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E725",
+   "codigo": "1854",
+   "mensaje": "Tipo de cambio por ítem no informado",
+   "observacion": "Si la condición del tipo de cambio es Por ítem (D017=2) es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E725a",
+   "codigo": "1855",
+   "mensaje": "Tipo de cambio por ítem no requerido",
+   "observacion": "Si la condición del tipo de cambio es Global (D017=1), el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E725b",
+   "codigo": "1856",
+   "mensaje": "La moneda de la operación seleccionada no",
+   "observacion": "Si la moneda de la operación (D015) es igual a PYG, el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "EA009",
+   "codigo": "1857",
+   "mensaje": "Valor total de la operación por ítem en guaraníes",
+   "observacion": "Si se informa el tipo de cambio por ítem (E725), el valor total de la",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "EA009a",
+   "codigo": "1858",
+   "mensaje": "Error en el cálculo del valor total de la operación",
+   "observacion": "Cálculo del valor total de la operación por ítem en guaraníes",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E727",
+   "codigo": "1859",
+   "mensaje": "Error en el cálculo del valor total bruto de la",
+   "observacion": "Cálculo del valor total bruto de la operación por ítem incorrecto",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "EA004",
+   "codigo": "1860",
+   "mensaje": "Descuento global sobre el precio unitario por",
+   "observacion": "Si el campo de porcentaje de",
+   "efecto": "R",
+   "origen": "NT001"
+  },
+  {
+   "id": "EA003a",
+   "codigo": "1861",
+   "mensaje": "Error en el cálculo del porcentaje de descuento",
+   "observacion": "Según la siguiente fórmula:",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E730",
+   "codigo": "1862",
+   "mensaje": "1852 E745",
+   "observacion": "y valor total de la operación por ítem",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "EA004",
+   "codigo": "1862",
+   "mensaje": "El descuento global sobre el precio unitario por",
+   "observacion": "El descuento global sobre el precio",
+   "efecto": "R",
+   "origen": "NT001"
+  },
+  {
+   "id": "EA003",
+   "codigo": "1899",
+   "mensaje": "1850 E736a",
+   "observacion": "Campos que describen el precio, tipo de cambio E899)",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E730",
+   "codigo": "1900",
+   "mensaje": "Grupo de los campos que describen el IVA de la",
+   "observacion": "que describen el IVA de la operación (E730) es obligatorio para",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E730b",
+   "codigo": "1902",
+   "mensaje": "operación no requerido para el tipo de impuesto",
+   "observacion": "el grupo de los campos que describen el IVA de la operación (E730)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E732",
+   "codigo": "1903",
+   "mensaje": "Descripción de la forma de afectación tributaria",
+   "observacion": "Descripción de la forma de afectación tributaria del IVA coincidente",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E733",
+   "codigo": "1904",
+   "mensaje": "Proporción gravada del IVA incorrecta para forma",
+   "observacion": "Si la forma de afectación tributaria del IVA informada es Gravado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E733a",
+   "codigo": "1905",
+   "mensaje": "Proporción gravada del IVA incorrecta para forma",
+   "observacion": "Si la forma de afectación tributaria del IVA informada es Exonerado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E733b",
+   "codigo": "1906",
+   "mensaje": "Proporción gravada del IVA incorrecta para forma",
+   "observacion": "Si la forma de afectación tributaria del IVA informada es Gravado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E734",
+   "codigo": "1907",
+   "mensaje": "Tasa del IVA es incorrecta para forma de",
+   "observacion": "Para la forma de afectación tributaria Exonerado o Exento (E731=2",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E734a",
+   "codigo": "1908",
+   "mensaje": "Tasa del IVA es incorrecta para la forma de",
+   "observacion": "Para la forma de afectación tributaria Gravado IVA o Gravado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E735",
+   "codigo": "1909",
+   "mensaje": "ítem para forma de afectación Exonerado o",
+   "observacion": "o Exento (E731=2 o 3), la base gravada del IVA por ítem (E735)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E735a",
+   "codigo": "1910",
+   "mensaje": "Error en el cálculo de la base gravada",
+   "observacion": "Si E734 = 5 este campo es igual al resultado del",
+   "efecto": "R",
+   "origen": "NT013"
+  },
+  {
+   "id": "E735b",
+   "codigo": "1911",
+   "mensaje": "Error en el cálculo de la base gravada",
+   "observacion": "Si E734 = 10 este campo es igual al resultado del",
+   "efecto": "R",
+   "origen": "NT013"
+  },
+  {
+   "id": "E736",
+   "codigo": "1912",
+   "mensaje": "ítem para forma de afectación Exonerado o",
+   "observacion": "o Exento (E731=2 o 3), la liquidación del IVA por ítem (E736) debe",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E737",
+   "codigo": "1921",
+   "mensaje": "Error en el cálculo de la base exenta",
+   "observacion": "cálculo:",
+   "efecto": "R",
+   "origen": "NT013"
+  },
+  {
+   "id": "E740",
+   "codigo": "1999",
+   "mensaje": "1900 E824",
+   "observacion": "Campos que describen los descuentos, (E720-",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E822",
+   "codigo": "2049",
+   "mensaje": "2000 E912a",
+   "observacion": "anticipos y valor total por ítem E729)",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E822",
+   "codigo": "2050",
+   "mensaje": "Fecha de inicio de ciclo es obligatorio",
+   "observacion": "La fecha de inicio del ciclo (E812) es obligatoria si se informa el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E823a",
+   "codigo": "2051",
+   "mensaje": "Fecha de fin de ciclo no requerida",
+   "observacion": "Si NO se informa el campo E811, la fecha de inicio de ciclo no debe",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E900",
+   "codigo": "2100",
+   "mensaje": "Grupo de los campos que describen el transporte",
+   "observacion": "Si el tipo de documento electrónico seleccionado es igual Nota de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E901",
+   "codigo": "2102",
+   "mensaje": "Tipo de transporte no informado",
+   "observacion": "Es obligatorio informar el tipo de transporte (E901) para operaciones",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E902",
+   "codigo": "2103",
+   "mensaje": "Descripción del tipo de transporte no corresponde",
+   "observacion": "Descripción del tipo de transporte (E902) no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E904",
+   "codigo": "2104",
+   "mensaje": "Descripción de la modalidad de transporte no",
+   "observacion": "Descripción de la modalidad de transporte (E904) no corresponde a",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E909",
+   "codigo": "2107",
+   "mensaje": "Fecha estimada de inicio de traslado no",
+   "observacion": "Es obligatorio informar la fecha estimada de inicio de traslado (E909)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E909a",
+   "codigo": "2108",
+   "mensaje": "Fecha estimada de inicio de traslado es antigua",
+   "observacion": "Si se informa la fecha estimada de inicio de traslado (E909), ésta",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E910",
+   "codigo": "2109",
+   "mensaje": "Fecha estimada de fin de traslado no informada",
+   "observacion": "Es obligatorio informar la fecha estimada de fin de traslado (E910)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E910a",
+   "codigo": "2110",
+   "mensaje": "Fecha estimada de fin de traslado es inválida",
+   "observacion": "Si se informa la fecha estimada de fin de traslado (E910), ésta debe",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E912",
+   "codigo": "2112",
+   "mensaje": "Descripción del país de destino no informada",
+   "observacion": "Si se informa el código de país de destino (E911), es obligatorio",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E912a",
+   "codigo": "2113",
+   "mensaje": "Descripción del país de destino no corresponde",
+   "observacion": "Descripción del país de destino (E912) no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E920",
+   "codigo": "2150",
+   "mensaje": "Grupo de los campos que identifican el local de",
+   "observacion": "Electrónica de Exportación o Nota de Remisión Electrónica (C002=2",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E926",
+   "codigo": "2152",
+   "mensaje": "Descripción del departamento del local de salida",
+   "observacion": "Descripción del departamento del local de salida no coincidente con",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E925",
+   "codigo": "2153",
+   "mensaje": "El Departamento, el Distrito y Ciudad del local de",
+   "observacion": "Debe haber relación entre el departamento (E925), el distrito (E927)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E928",
+   "codigo": "2154",
+   "mensaje": "Descripción del código de distrito del local de",
+   "observacion": "Si se informa el código del distrito del local de salida (E927), la",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E928a",
+   "codigo": "2155",
+   "mensaje": "Descripción del distrito del local de salida no",
+   "observacion": "Descripción del distrito del local de salida no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E929",
+   "codigo": "2156",
+   "mensaje": "La ciudad del local de salida no corresponde al",
+   "observacion": "El código de la ciudad del local de salida (E929) debe corresponder",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E929a",
+   "codigo": "2157",
+   "mensaje": "La ciudad del local de salida no corresponde al",
+   "observacion": "El código de la ciudad del local de salida (E929) debe corresponder",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E930",
+   "codigo": "2158",
+   "mensaje": "Descripción de la ciudad del local de salida no",
+   "observacion": "Descripción de la ciudad del local de salida no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E920",
+   "codigo": "2199",
+   "mensaje": "2150 E930",
+   "observacion": "Campos que identifican el local de salida de las (E920-",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E940",
+   "codigo": "2200",
+   "mensaje": "Grupo de los campos que identifican el local de",
+   "observacion": "Si el tipo de documento electrónico seleccionado es Nota de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E946",
+   "codigo": "2202",
+   "mensaje": "Descripción del departamento del local de entrega",
+   "observacion": "Descripción del departamento del local de entrega no coincidente",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E945",
+   "codigo": "2203",
+   "mensaje": "El Departamento, el Distrito y la Ciudad del local",
+   "observacion": "Debe haber relación entre el departamento (E945), el distrito (E947)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E948",
+   "codigo": "2204",
+   "mensaje": "Descripción del código del distrito del local de la",
+   "observacion": "Si se informa el código del distrito del local de entrega (E947), la",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E948a",
+   "codigo": "2205",
+   "mensaje": "Descripción del distrito del local de entrega no",
+   "observacion": "Descripción del distrito del local de entrega no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E949",
+   "codigo": "2206",
+   "mensaje": "La ciudad del local de entrega no corresponde al",
+   "observacion": "El código de la ciudad del local de entrega (E949) debe",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E949a",
+   "codigo": "2207",
+   "mensaje": "La ciudad del local de entrega no corresponde al",
+   "observacion": "El código de la ciudad del local de entrega (E949) debe",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E950",
+   "codigo": "2208",
+   "mensaje": "Descripción de la ciudad del local de entrega no",
+   "observacion": "Descripción de la ciudad del local de entrega no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E940",
+   "codigo": "2249",
+   "mensaje": "2200 E950",
+   "observacion": "mercaderías E939)",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E960",
+   "codigo": "2250",
+   "mensaje": "Grupo de los campos que identifican el vehículo",
+   "observacion": "Remisión Electrónica (C002=7), es obligatorio informar el grupo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E960a",
+   "codigo": "2251",
+   "mensaje": "de traslado de las mercaderías no es permitido",
+   "observacion": "mercaderías no es permitido para el tipo de documento Autofactura",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E966",
+   "codigo": "2252",
+   "mensaje": "Número de vuelo no informado",
+   "observacion": "Se requiere número de vuelo para la modalidad de transporte",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E966a",
+   "codigo": "2253",
+   "mensaje": "Número de vuelo no requerido",
+   "observacion": "Si la modalidad de transporte seleccionada es distinta a Aéreo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E965",
+   "codigo": "2254",
+   "mensaje": "Número de matrícula del vehículo no informado",
+   "observacion": "Se requiere número de matrícula del vehículo cuando el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E963",
+   "codigo": "2255",
+   "mensaje": "Tipo de identificación del vehículo no informado",
+   "observacion": "Se requiere el número de identificación del vehículo cuando el tipo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E960",
+   "codigo": "2299",
+   "mensaje": "2250 E966a",
+   "observacion": "Campos que identifican el vehículo de traslado (E960-",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E980",
+   "codigo": "2300",
+   "mensaje": "transportista (persona física o jurídica) es",
+   "observacion": "Remisión Electrónica (C002=7), es obligatorio informar el grupo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E980a",
+   "codigo": "2301",
+   "mensaje": "transportista (persona física o jurídica) no es",
+   "observacion": "jurídica) no es permitido para el tipo de documento Autofactura",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E983",
+   "codigo": "2302",
+   "mensaje": "RUC del transportista no informado",
+   "observacion": "Se requiere informar el número de RUC si la naturaleza del",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E983a",
+   "codigo": "2303",
+   "mensaje": "RUC del transportista inexistente",
+   "observacion": "El RUC del transportista informado no existe en la base de datos de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E983b",
+   "codigo": "2304",
+   "mensaje": "El RUC del transportista se encuentra inactivo",
+   "observacion": "CANCELADO, CANCELADO DEFINITIVO o SUSPENSIÓN",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E983c",
+   "codigo": "2305",
+   "mensaje": "RUC del transportista no requerido",
+   "observacion": "Si la naturaleza del transportista es distinta a contribuyente (E981≠1)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E984",
+   "codigo": "2306",
+   "mensaje": "Dígito Verificador del RUC del transportista",
+   "observacion": "El Dígito Verificador ingresado (E984) no corresponde al módulo 11",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E985",
+   "codigo": "2307",
+   "mensaje": "Tipo de documento de identidad del transportista",
+   "observacion": "Se requiere informar el tipo de documento de identidad si la",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E985a",
+   "codigo": "2308",
+   "mensaje": "Tipo de documento de identidad del transportista",
+   "observacion": "Si la naturaleza del transportista es igual a contribuyente (E981=1)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E986",
+   "codigo": "2309",
+   "mensaje": "Descripción del tipo de documento de identidad",
+   "observacion": "Si se informa el código de tipo de documento de identidad del",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E986a",
+   "codigo": "2310",
+   "mensaje": "Descripción del tipo de documento de identidad",
+   "observacion": "Descripción del tipo de documento de identidad del transportista",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E987",
+   "codigo": "2311",
+   "mensaje": "Número de documento de identidad del",
+   "observacion": "Si se informa el código de tipo de documento de identidad del",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E989",
+   "codigo": "2312",
+   "mensaje": "Descripción de la nacionalidad del transportista no",
+   "observacion": "Si se informa el código de nacionalidad del transportista (E988), es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E989a",
+   "codigo": "2313",
+   "mensaje": "Descripción de la nacionalidad del transportista no",
+   "observacion": "Descripción de la nacionalidad del transportista (E989) no",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F001",
+   "codigo": "2350",
+   "mensaje": "subtotales y totales de la transacción",
+   "observacion": "de Remisión Electrónica (C002≠7), es obligatorio informar el grupo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F001a",
+   "codigo": "2351",
+   "mensaje": "Grupo de los campos que describen los",
+   "observacion": "El grupo de los campos que describen los subtotales y totales de la",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F002",
+   "codigo": "2352",
+   "mensaje": "Subtotal de operaciones exentas de IVA no",
+   "observacion": "Si se informan operaciones exentas, es obligatorio reportar el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F002a",
+   "codigo": "2353",
+   "mensaje": "Cálculo del subtotal de la operación exenta",
+   "observacion": "Error en el cálculo del subtotal de la operación exenta.",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F003",
+   "codigo": "2354",
+   "mensaje": "Subtotal de operaciones exoneradas de IVA no",
+   "observacion": "Si se informan operaciones exoneradas, es obligatorio reportar el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F003a",
+   "codigo": "2355",
+   "mensaje": "Cálculo del subtotal de la operación exonerada",
+   "observacion": "Error en el cálculo del subtotal de la operación exonerada.",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F004",
+   "codigo": "2356",
+   "mensaje": "Subtotal de operaciones gravadas al 5% de IVA",
+   "observacion": "el subtotal de dichas operaciones.",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F004a",
+   "codigo": "2357",
+   "mensaje": "gravada al",
+   "observacion": "operación por ítem) cuando la operación sea a la",
+   "efecto": "R",
+   "origen": "NT013"
+  },
+  {
+   "id": "F005",
+   "codigo": "2358",
+   "mensaje": "Subtotal de operaciones gravadas al 10% de IVA",
+   "observacion": "el subtotal de dichas operaciones.",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F005a",
+   "codigo": "2359",
+   "mensaje": "Cálculo del subtotal de la operación",
+   "observacion": "las ocurrencias de EA008 (Valor total de la",
+   "efecto": "R",
+   "origen": "NT013"
+  },
+  {
+   "id": "F008",
+   "codigo": "2362",
+   "mensaje": "Cálculo del total de la operación incorrecto",
+   "observacion": "o 5) el cálculo debe ser igual a la suma F002+F003+F004+F005",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F009",
+   "codigo": "2363",
+   "mensaje": "Cálculo del total descuento por ítem incorrecto.",
+   "observacion": "Calculo debe ser igual la suma de todas las ocurrencias de EA002",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F011",
+   "codigo": "2364",
+   "mensaje": "Cálculo del descuento sobre el total de la",
+   "observacion": "Error en el cálculo del descuento",
+   "efecto": "R",
+   "origen": "NT001"
+  },
+  {
+   "id": "F014",
+   "codigo": "2365",
+   "mensaje": "Cálculo del total general de la operación",
+   "observacion": "Error en el cálculo del total general",
+   "efecto": "R",
+   "origen": "NT001"
+  },
+  {
+   "id": "F015",
+   "codigo": "2366",
+   "mensaje": "obligatorio reportar la liquidación del IVA de",
+   "observacion": "Si se informa la liquidación del IVA por ítem (E736) y E734=5, el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F015a",
+   "codigo": "2367",
+   "mensaje": "Cálculo de la liquidación del IVA a la tasa del 5%",
+   "observacion": "Error en el cálculo de la liquidación del IVA a la tasa del 5%.",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F016",
+   "codigo": "2368",
+   "mensaje": "obligatorio reportar la liquidación del IVA de",
+   "observacion": "Si se informa la liquidación del IVA por ítem (E736) y E734=10, el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F016a",
+   "codigo": "2369",
+   "mensaje": "Cálculo de la liquidación del IVA a la tasa del 10%",
+   "observacion": "Error en el cálculo de la liquidación del IVA a la tasa del 10%.",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F017",
+   "codigo": "2370",
+   "mensaje": "Es obligatorio informar la liquidación total del IVA",
+   "observacion": "Liquidación total del IVA no informada.",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F017a",
+   "codigo": "2371",
+   "mensaje": "Cálculo de la liquidación total del IVA incorrecto",
+   "observacion": "Error en el cálculo de la liquidación total del IVA",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F018",
+   "codigo": "2372",
+   "mensaje": "obligatorio reportar el total de la base gravada de",
+   "observacion": "Si se informa la base gravada del IVA por ítem (E735) y E734=5, el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F018a",
+   "codigo": "2373",
+   "mensaje": "Cálculo total base gravada al 5% incorrecto",
+   "observacion": "Calculo debe ser igual a la suma de todas las ocurrencias de E735",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F019",
+   "codigo": "2374",
+   "mensaje": "obligatorio reportar el total de la base gravada de",
+   "observacion": "Si se informa la base gravada del IVA por ítem (E735) y E734=10,",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F019a",
+   "codigo": "2375",
+   "mensaje": "Cálculo total base gravada al 10% incorrecto",
+   "observacion": "Calculo debe ser igual a la suma de todas las ocurrencias de E735",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F020",
+   "codigo": "2376",
+   "mensaje": "Es obligatorio informar el total de la base gravada",
+   "observacion": "Total de la base gravada del IVA no informada.",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F020a",
+   "codigo": "2377",
+   "mensaje": "Cálculo del total de la base gravada del IVA",
+   "observacion": "Error en el cálculo del total de la base gravada del IVA",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F023",
+   "codigo": "2382",
+   "mensaje": "extranjera, es obligatorio reportar el total general",
+   "observacion": "es obligatorio informar total general de la operación en guaraníes",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F023b",
+   "codigo": "2386",
+   "mensaje": "guaraníes incorrecto para la condición del tipo de",
+   "observacion": "y la condición del tipo de cambio es por ítem (D017=2) el cálculo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "G050",
+   "codigo": "2390",
+   "mensaje": "Grupo generales de la carga no es permitido para",
+   "observacion": "El grupo de los campos generales de la carga no es permitido para",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "F001",
+   "codigo": "2399",
+   "mensaje": "2350 F023b",
+   "observacion": "de mercaderías E979)",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "H001",
+   "codigo": "2400",
+   "mensaje": "obligatorio para el tipo de",
+   "observacion": "Electrónica, Nota de Débito Electrónica o",
+   "efecto": "R",
+   "origen": "NT023"
+  },
+  {
+   "id": "H003",
+   "codigo": "2401",
+   "mensaje": "Descripción del tipo de documento asociado no",
+   "observacion": "Descripción del tipo de documento asociado no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H004",
+   "codigo": "2402",
+   "mensaje": "Número de CDC del DTE referenciado no",
+   "observacion": "Si el tipo de documento asociado seleccionado es igual a",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H004a",
+   "codigo": "2403",
+   "mensaje": "Número de CDC del DTE referenciado inexistente",
+   "observacion": "El CDC del documento asociado informado es inexistente",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H004b",
+   "codigo": "2404",
+   "mensaje": "El CDC informado corresponde a un DTE",
+   "observacion": "El DTE referenciado se encuentra cancelado en SIFEN",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H005",
+   "codigo": "2405",
+   "mensaje": "Número de timbrado del documento impreso de",
+   "observacion": "Si el tipo de documento asociado seleccionado es igual a Impreso",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H006",
+   "codigo": "2406",
+   "mensaje": "Código de establecimiento del documento impreso",
+   "observacion": "Si el tipo de documento asociado seleccionado es igual a Impreso",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H007",
+   "codigo": "2407",
+   "mensaje": "Código de punto de expedición del documento",
+   "observacion": "Si el tipo de documento asociado seleccionado es igual a Impreso",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H008",
+   "codigo": "2408",
+   "mensaje": "Número del documento impreso no informado",
+   "observacion": "(H002=2), es obligatorio informar el número del documento impreso",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H009",
+   "codigo": "2409",
+   "mensaje": "Tipo de documento impreso no informado",
+   "observacion": "Si el tipo de documento asociado seleccionado es igual a Impreso",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H010",
+   "codigo": "2410",
+   "mensaje": "Descripción del tipo de documento impreso no",
+   "observacion": "Descripción del tipo de documento impreso no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H011",
+   "codigo": "2411",
+   "mensaje": "Fecha de emisión del documento impreso de",
+   "observacion": "Si el tipo de documento asociado seleccionado es igual a Impreso",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H012",
+   "codigo": "2412",
+   "mensaje": "Número de comprobante de retención no",
+   "observacion": "Si el tipo de pago informado es igual a Retenciones (E606=10), es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H013",
+   "codigo": "2413",
+   "mensaje": "Número de resolución de crédito fiscal no",
+   "observacion": "Si el tipo de transacción informado es igual a Venta de crédito fiscal",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H001a",
+   "codigo": "2414",
+   "mensaje": "No informar el grupo de documento asociado",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H001b",
+   "codigo": "2415",
+   "mensaje": "Cantidad incorrecta de documento(s) asociado(s)",
+   "observacion": "crédito o nota de débito (C002=4, C002=5 o C002=6), el grupo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H002",
+   "codigo": "2416",
+   "mensaje": "CDC no informado",
+   "observacion": "Cuando el tipo de documento asociado es electrónico es obligatorio",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H004c",
+   "codigo": "2418",
+   "mensaje": "Número de CDC no requerido para el tipo de",
+   "observacion": "Si el tipo de documento asociado es impreso o Constancia",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H002c",
+   "codigo": "2419",
+   "mensaje": "CDC no requerido para el tipo de documento",
+   "observacion": "Cuando el tipo de documento asociado es impreso no se debe",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H005a",
+   "codigo": "2419",
+   "mensaje": "Número de timbrado no requerido para el tipo de",
+   "observacion": "Si el tipo de documento asociado es electrónico o es constancia",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H006a",
+   "codigo": "2420",
+   "mensaje": "Código de establecimiento no requerido para el",
+   "observacion": "Si el tipo de documento asociado es electrónico o es constancia",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H007a",
+   "codigo": "2421",
+   "mensaje": "Código de punto de expedición no requerido para",
+   "observacion": "Si el tipo de documento asociado es electrónico o es constancia",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H008a",
+   "codigo": "2422",
+   "mensaje": "Número del documento no requerido para el tipo",
+   "observacion": "Si el tipo de documento asociado es electrónico o es constancia",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H009a",
+   "codigo": "2423",
+   "mensaje": "Tipo de documento impreso no requerido para el",
+   "observacion": "Si el tipo de documento asociado es electrónico o es constancia",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H010a",
+   "codigo": "2424",
+   "mensaje": "Descripción del tipo de documento impreso no",
+   "observacion": "Si se informa el tipo de documento impreso (H009), es obligatorio",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H011a",
+   "codigo": "2425",
+   "mensaje": "referencia no requerida para el tipo de documento",
+   "observacion": "electrónica (H002=1 o H002=3), no se debe informar la fecha de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H014",
+   "codigo": "2426",
+   "mensaje": "Tipo de constancia no informado",
+   "observacion": "Constancia electrónica (H002=3), es obligatorio informar el tipo de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H014a",
+   "codigo": "2427",
+   "mensaje": "Tipo de constancia no requerido para el tipo de",
+   "observacion": "Si el tipo de documento asociado es Electrónico o Impreso (H002=1",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H015a",
+   "codigo": "2429",
+   "mensaje": "Descripción del tipo de constancia no corresponde",
+   "observacion": "Descripción del tipo de constancia no coincidente con lo informado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H016",
+   "codigo": "2430",
+   "mensaje": "Número de constancia no informado",
+   "observacion": "Constancia electrónica (H002=3) y el tipo de constancia es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H016a",
+   "codigo": "2431",
+   "mensaje": "Número de constancia no requerido para el tipo de",
+   "observacion": "Si el tipo de documento asociado es electrónico o impreso (H002=1",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H017",
+   "codigo": "2432",
+   "mensaje": "Número de control de la constancia no informado",
+   "observacion": "Constancia electrónica (H002=3) y el tipo de constancia es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H017a",
+   "codigo": "2433",
+   "mensaje": "Número de control de la constancia no requerido",
+   "observacion": "Si el tipo de documento asociado es electrónico o impreso (H002=1",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H002a",
+   "codigo": "2434",
+   "mensaje": "Tipo de documento asociado no requerido para el",
+   "observacion": "Nota de crédito, Nota de débito o Nota de remisión (C002=1,5,6 o",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H010b",
+   "codigo": "2435",
+   "mensaje": "Descripción del tipo de documento impreso no",
+   "observacion": "Si no se informa el tipo de documento impreso (H009), no se debe",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H012a",
+   "codigo": "2436",
+   "mensaje": "Forma de pago incorrecto para el Número de",
+   "observacion": "Si se informa el Número de comprobante de retención (H012), es",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H004e",
+   "codigo": "2437",
+   "mensaje": "Tipo de transacción de la FE asociada, es",
+   "observacion": "(C002=1) y el documento asociado es otra Factura electrónica",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H004f",
+   "codigo": "2438",
+   "mensaje": "Moneda de la operación informada no coincidente",
+   "observacion": "documento recibido)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H004g",
+   "codigo": "2439",
+   "mensaje": "corresponde al emisor del",
+   "observacion": "(H002=1) el CDC debe corresponder al emisor y/o",
+   "efecto": "R",
+   "origen": "NT023"
+  },
+  {
+   "id": "H005b",
+   "codigo": "2440",
+   "mensaje": "Número de timbrado no corresponde al tipo de",
+   "observacion": "Si el tipo de documento asociado seleccionado es igual a impreso",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "H004h",
+   "codigo": "2441",
+   "mensaje": "El CDC asociado no corresponde al",
+   "observacion": "Si el tipo de documento asociado es electrónico",
+   "efecto": "",
+   "origen": "NT010"
+  },
+  {
+   "id": "H004i",
+   "codigo": "2442",
+   "mensaje": "corresponde al informado en",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "NT015"
+  },
+  {
+   "id": "H018",
+   "codigo": "2443",
+   "mensaje": "corresponde al emisor del",
+   "observacion": "corresponder al RUC del emisor del CDC asociado",
+   "efecto": "R",
+   "origen": "NT023"
+  },
+  {
+   "id": "H018a",
+   "codigo": "2444",
+   "mensaje": "El RUC Fusionado no",
+   "observacion": "es distinto a Nota de Crédito, Nota de Débito o",
+   "efecto": "R",
+   "origen": "NT023"
+  },
+  {
+   "id": "H001",
+   "codigo": "2449",
+   "mensaje": "2400 H017a",
+   "observacion": "Campos que identifican al transportista (persona (E980-",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "I002",
+   "codigo": "2450",
+   "mensaje": "[Detalle del error]",
+   "observacion": "(CRLDistributionPoint)",
+   "efecto": "R",
+   "origen": "NT016"
+  },
+  {
+   "id": "I002",
+   "codigo": "2459",
+   "mensaje": "2450 I002",
+   "observacion": "Información de la Firma Digital del DTE (I001-",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "J002",
+   "codigo": "2500",
+   "mensaje": "Cadena de caracteres correspondiente al código",
+   "observacion": "Las informaciones de la cadena de caracteres correspondiente al",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "J002a",
+   "codigo": "2501",
+   "mensaje": "El hash del código QR incluido el de la cadena de",
+   "observacion": "correspondiente al código QR impreso no corresponde al cálculo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "J002b",
+   "codigo": "2502",
+   "mensaje": "URL de consulta de código QR es inválida",
+   "observacion": "La URL de consulta del código QR informada en la cadena de",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "J003",
+   "codigo": "2503",
+   "mensaje": "Información adicional de interés para el emisor fue",
+   "observacion": "La información adicional de interés para el emisor no debe ser",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E311",
+   "codigo": "2552",
+   "mensaje": "Descripción del departamento del vendedor no",
+   "observacion": "Descripción del departamento no coincidente con lo informado en el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E310",
+   "codigo": "2553",
+   "mensaje": "El Departamento, el Distrito y la Ciudad del",
+   "observacion": "Debe haber relación entre el departamento (E310), el distrito (E312)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E315",
+   "codigo": "2555",
+   "mensaje": "Descripción de la ciudad del vendedor no",
+   "observacion": "Descripción de la ciudad no coincidente con lo informado en el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E318",
+   "codigo": "2556",
+   "mensaje": "Descripción del departamento no corresponde al",
+   "observacion": "Descripción del departamento no coincidente con lo informado en el",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E317",
+   "codigo": "2557",
+   "mensaje": "El Departamento, el Distrito y la Ciudad donde se",
+   "observacion": "Debe haber relación entre el departamento (E317), el distrito (E319)",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E320",
+   "codigo": "2558",
+   "mensaje": "transacción no corresponde al",
+   "observacion": "",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E322",
+   "codigo": "2559",
+   "mensaje": "Descripción de la ciudad no corresponde al código",
+   "observacion": "Descripción de la ciudad donde se realiza la transacción no",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E313b",
+   "codigo": "2561",
+   "mensaje": "Descripción del código del distrito del vendedor no",
+   "observacion": "Descripción del código del distrito no coincidente con lo informado",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E600",
+   "codigo": "2561",
+   "mensaje": "2550 E611a",
+   "observacion": "D299)",
+   "efecto": "",
+   "origen": "MT150"
+  },
+  {
+   "id": "E304",
+   "codigo": "2562",
+   "mensaje": "El vendedor no debe ser contribuyente",
+   "observacion": "de identidad o Pasaporte (E304=1 o E304=2), el vendedor no debe",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E500",
+   "codigo": "2600",
+   "mensaje": "seleccionado, es obligatorio informar el grupo de",
+   "observacion": "informar el grupo de campos que componen la Nota de Remisión",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E500a",
+   "codigo": "2601",
+   "mensaje": "Para el tipo de documento electrónico",
+   "observacion": "Para el tipo de documento electrónico informado (C002 ≠ 7), el grupo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E502",
+   "codigo": "2602",
+   "mensaje": "Descripción del motivo de emisión no",
+   "observacion": "La descripción del motivo de emisión no coincidente con lo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E504",
+   "codigo": "2603",
+   "mensaje": "Descripción del responsable de la emisión de la",
+   "observacion": "La descripción del responsable por la emisión de la NRE, no",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E506",
+   "codigo": "2604",
+   "mensaje": "Fecha futura de emisión de la factura excede el",
+   "observacion": "El mes de la fecha estimada de emisión de la factura, no puede ser",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E506a",
+   "codigo": "2605",
+   "mensaje": "Fecha futura de emisión de la factura no",
+   "observacion": "informan documentos asociados (H001), es obligatorio el campo",
+   "efecto": "R",
+   "origen": "MT150"
+  },
+  {
+   "id": "E501",
+   "codigo": "2606",
+   "mensaje": "RUC del receptor no coincidente con el RUC del",
+   "observacion": "Cuando el motivo de emisión es Traslado entre los locales de la",
+   "efecto": "R",
+   "origen": "MT150"
+  }
+ ]
+}
