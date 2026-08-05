@@ -1,0 +1,78 @@
+name: Release
+
+# Se dispara al empujar una etiqueta `v*`. Arma el instalador completo y lo
+# adjunta al Release.
+on:
+  push:
+    tags: ['v*']
+  # También a mano, para probar el armado sin publicar nada.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  instalador:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          # `global.json` fija el SDK; acá se declara la banda para que el
+          # runner baje la correcta si no la trae.
+          dotnet-version: '10.0.x'
+
+      - run: npm ci
+
+      # Que no se publique un instalador con las pruebas en rojo.
+      - name: Comprobar tipos
+        run: npm run typecheck
+
+      - name: Pruebas
+        run: npm test
+
+      - name: Instalar Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      # Arma la carga: publica la app de .NET, baja el node.exe fijado, instala
+      # las dependencias de producción y comprueba que el motor arranque desde
+      # la etapa. Si no arranca, falla acá y no se publica nada.
+      - name: Empaquetar
+        run: powershell -ExecutionPolicy Bypass -File instalador\empaquetar.ps1
+
+      - name: Compilar el instalador
+        run: '& "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe" instalador\facturacionpy.iss'
+
+      - name: Comprobar que el instalador salió
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem instalador\salida\*.exe | Select-Object -First 1
+          if ($null -eq $exe) { throw 'No se generó ningún instalador.' }
+          '{0} — {1:N1} MB' -f $exe.Name, ($exe.Length / 1MB)
+          # Un instalador de pocos MB significa que la carga quedó incompleta.
+          if ($exe.Length -lt 40MB) { throw 'El instalador pesa mucho menos de lo esperado.' }
+
+      - name: Guardar el instalador como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: FacturacionPy-Setup
+          path: instalador/salida/*.exe
+          retention-days: 30
+
+      - name: Adjuntar al Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $etiqueta = '${{ github.ref_name }}'
+          # `--clobber` para poder reintentar el workflow sin que falle porque
+          # el archivo ya está adjunto.
+          gh release upload $etiqueta (Get-ChildItem instalador\salida\*.exe).FullName --clobber

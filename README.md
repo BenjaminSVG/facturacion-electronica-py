@@ -47,29 +47,19 @@ WebView2 hace falta y **ya viene en Windows 11 y en Windows 10 actualizado**. Si
 faltara, la aplicación lo detecta al arrancar y te da el enlace de descarga en
 vez de fallar sin explicación.
 
-### Conseguir el instalador
-
-El instalador **se genera desde este repositorio**; todavía no hay una descarga
-publicada. Con el SDK de .NET 10 y [Inno Setup 6](https://jrsoftware.org/isinfo.php)
-instalados:
-
-```powershell
-npm install
-powershell -ExecutionPolicy Bypass -File instalador\empaquetar.ps1
-& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" instalador\facturacionpy.iss
-```
-
-Deja `instalador\salida\FacturacionPy-Setup-0.1.0.exe`, de 66,9 MB. El detalle
-de qué hace cada paso está en [Compilar la aplicación de escritorio](#compilar-la-aplicación-de-escritorio).
-
 ### Instalar
 
-1. Ejecutá `FacturacionPy-Setup-0.1.0.exe`.
-2. Windows va a mostrar **"Windows protegió tu PC"**. Es esperable: el
+1. Descargá **[FacturacionPy-Setup-0.1.0.exe](https://github.com/BenjaminSVG/facturacion-electronica-py/releases/latest)**
+   (66,9 MB) desde la última publicación.
+2. Ejecutalo.
+3. Windows va a mostrar **"Windows protegió tu PC"**. Es esperable: el
    instalador no está firmado con un certificado de firma de código, que se paga.
    Elegí **Más información → Ejecutar de todas formas**.
-3. Aceptá los pasos del asistente. La casilla del acceso directo en el
+4. Aceptá los pasos del asistente. La casilla del acceso directo en el
    escritorio viene marcada.
+
+También se puede armar desde el código: ver
+[Compilar la aplicación de escritorio](#compilar-la-aplicación-de-escritorio).
 
 Queda instalado en `%LOCALAPPDATA%\Programs\FacturacionPy`, con su entrada en
 **Agregar o quitar programas**.
@@ -339,6 +329,11 @@ powershell -ExecutionPolicy Bypass -File instalador\empaquetar.ps1
 la que se pidió**, instala sólo las dependencias de producción y **arranca el
 motor desde la etapa** antes de dar por buena la carga. Si no levanta, falla ahí
 y no genera un instalador roto.
+
+Lo mismo corre en GitHub Actions al empujar una etiqueta `v*`
+([release.yml](.github/workflows/release.yml)): compila, corre las pruebas, arma
+el instalador y lo adjunta a la publicación. Un instalador con las pruebas en
+rojo no se publica.
 
 La aplicación de escritorio no reimplementa nada: es una cáscara en C# que lanza
 el motor TypeScript como proceso hijo y lo muestra en un WebView2. Portar el
