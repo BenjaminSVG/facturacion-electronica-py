@@ -48,7 +48,25 @@ jobs:
         run: powershell -ExecutionPolicy Bypass -File instalador\empaquetar.ps1
 
       - name: Compilar el instalador
-        run: '& "$env:ProgramFiles(x86)\Inno Setup 6\ISCC.exe" instalador\facturacionpy.iss'
+        shell: pwsh
+        run: |
+          # Se busca ISCC en vez de fijar la ruta: chocolatey instala en
+          # Archivos de programa (x86) y el instalador oficial puede ir a otro
+          # lado. Ojo con `$env:ProgramFiles(x86)`: PowerShell lo lee como
+          # `$env:ProgramFiles` seguido del literal `(x86)`, y hay que
+          # encerrarlo en llaves.
+          $candidatas = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+            "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+          )
+          $iscc = $candidatas | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if ($null -eq $iscc) {
+            throw "No se encontró ISCC.exe. Se buscó en:`n  $($candidatas -join "`n  ")"
+          }
+          "Usando $iscc"
+          & $iscc instalador\facturacionpy.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC falló con código $LASTEXITCODE" }
 
       - name: Comprobar que el instalador salió
         shell: pwsh
