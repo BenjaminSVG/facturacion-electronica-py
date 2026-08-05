@@ -19,21 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-
-NOTA SOBRE EL ALCANCE DE ESTA LICENCIA
-
-Esta licencia cubre el código de este proyecto. No cubre:
-
-  - El Manual Técnico del SIFEN, sus Notas Técnicas ni los esquemas XSD
-    publicados por la DNIT (antes SET) de la República del Paraguay. Esos
-    documentos son de su autoría y se rigen por sus propias condiciones. Los
-    XSD incluidos en `schemas/` se distribuyen tal como fueron publicados, sin
-    modificación, para poder validar sin conexión.
-
-  - Las bibliotecas de terceros que se distribuyen con la aplicación. Sus
-    licencias están en THIRD-PARTY-NOTICES.txt.
-
-Este software NO está habilitado por la DNIT. Los documentos que genera no
-tienen validez fiscal.

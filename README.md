@@ -682,6 +682,17 @@ servidor (`node:http`) y las pruebas basadas en propiedades (generador propio de
 
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE). No cubre los esquemas XSD ni el Manual Técnico del
-SIFEN, que son de la DNIT. Las licencias de los componentes que se distribuyen
-con la aplicación están en [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+MIT — ver [LICENSE](LICENSE).
+
+**Qué no cubre.** La licencia se aplica al código de este proyecto. No alcanza a:
+
+- El Manual Técnico del SIFEN, sus Notas Técnicas ni los esquemas XSD publicados
+  por la Dirección Nacional de Ingresos Tributarios (DNIT, antes SET) de la
+  República del Paraguay. Esos documentos son de su autoría y se rigen por sus
+  propias condiciones. Los XSD de [`schemas/`](schemas/) se incluyen **sin
+  modificación alguna**, para poder validar sin conexión.
+- Las bibliotecas de terceros que se distribuyen con la aplicación. Sus licencias
+  están en [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+
+Este software **no está habilitado por la DNIT** y los documentos que genera no
+tienen validez fiscal.
